@@ -1,7 +1,10 @@
 import { NextRequest, NextResponse } from "next/server";
 import { google } from "googleapis";
+import { siteConfig } from "@/lib/config";
+import { validateSignup } from "@/lib/signup";
 
 const SCOPES = ["https://www.googleapis.com/auth/spreadsheets"];
+const RANGE = "Blad1!A:G";
 
 async function getSheetClient() {
     const auth = new google.auth.GoogleAuth({
@@ -14,81 +17,75 @@ async function getSheetClient() {
     return google.sheets({ version: "v4", auth });
 }
 
+const isKnownEvent = (id: unknown) => id === siteConfig.signups.eventId;
+
 // POST — submit a signup
 export async function POST(req: NextRequest) {
+    let body: Record<string, unknown>;
     try {
-        const body = await req.json();
-        const { eventId, twitch, ign, tag, th, discord } = body;
+        body = await req.json();
+    } catch {
+        return NextResponse.json({ error: "Invalid JSON" }, { status: 400 });
+    }
+    if (typeof body !== "object" || body === null) {
+        return NextResponse.json({ error: "Invalid body" }, { status: 400 });
+    }
 
-        if (!eventId || !twitch || !ign || !tag || !th) {
-            return NextResponse.json(
-                { error: "Missing required fields" },
-                { status: 400 }
-            );
-        }
+    if (!isKnownEvent(body.eventId)) {
+        return NextResponse.json({ error: "Unknown event" }, { status: 400 });
+    }
+    if (!siteConfig.signups.open) {
+        return NextResponse.json({ error: "Signups are closed" }, { status: 403 });
+    }
 
-        const submittedAt = new Date().toISOString();
+    const signup = validateSignup(body);
+    if ("invalid" in signup) {
+        return NextResponse.json({ error: `Invalid field: ${signup.invalid}` }, { status: 400 });
+    }
 
+    try {
         const sheets = await getSheetClient();
         await sheets.spreadsheets.values.append({
             spreadsheetId: process.env.GOOGLE_SHEET_ID,
-            range: "Blad1!A:G",
-            valueInputOption: "USER_ENTERED",
+            range: RANGE,
+            // RAW stores input as plain text, so a value like "=HYPERLINK(...)" never becomes a formula.
+            valueInputOption: "RAW",
             requestBody: {
-                values: [[eventId, twitch, ign, tag, th, discord || "", submittedAt]],
+                values: [[
+                    siteConfig.signups.eventId,
+                    signup.twitch,
+                    signup.ign,
+                    signup.tag,
+                    signup.th,
+                    signup.discord,
+                    new Date().toISOString(),
+                ]],
             },
         });
-
         return NextResponse.json({ success: true });
     } catch (error) {
         console.error("Signup error:", error);
-        return NextResponse.json(
-            { error: "Something went wrong" },
-            { status: 500 }
-        );
+        return NextResponse.json({ error: "Something went wrong" }, { status: 500 });
     }
 }
 
-// GET — read signup count and entries for an event
+// GET — public signup count for an event. Entries stay private in the sheet.
 export async function GET(req: NextRequest) {
+    const eventId = req.nextUrl.searchParams.get("eventId");
+    if (!isKnownEvent(eventId)) {
+        return NextResponse.json({ error: "Unknown event" }, { status: 400 });
+    }
+
     try {
-        const { searchParams } = new URL(req.url);
-        const eventId = searchParams.get("eventId");
-
-        if (!eventId) {
-            return NextResponse.json({ error: "Missing eventId" }, { status: 400 });
-        }
-
         const sheets = await getSheetClient();
         const response = await sheets.spreadsheets.values.get({
             spreadsheetId: process.env.GOOGLE_SHEET_ID,
-            range: "Blad1!A:G",
+            range: RANGE,
         });
-
-        const rows = response.data.values || [];
-
-        // Filter rows matching this eventId (skip header row if present)
-        const signups = rows
-            .filter((row) => row[0] === eventId)
-            .map((row) => ({
-                twitch: row[1] || "",
-                ign: row[2] || "",
-                tag: row[3] || "",
-                th: row[4] || "",
-                discord: row[5] || "",
-                submittedAt: row[6] || "",
-            }));
-
-        return NextResponse.json({
-            eventId,
-            total: signups.length,
-            signups,
-        });
+        const total = (response.data.values || []).filter((row) => row[0] === eventId).length;
+        return NextResponse.json({ eventId, total });
     } catch (error) {
         console.error("Signup read error:", error);
-        return NextResponse.json(
-            { error: "Something went wrong" },
-            { status: 500 }
-        );
+        return NextResponse.json({ error: "Something went wrong" }, { status: 500 });
     }
 }

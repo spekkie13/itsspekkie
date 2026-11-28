@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useEffect } from "react";
+import { siteConfig } from "@/lib/config";
 
 const marathonDetails = [
     "Timer starts at 7 hours — a nod to 7 years of streaming",
@@ -32,9 +33,7 @@ const timerTable = [
     { action: "€100 Donation",   time: "+140 min" },
 ];
 
-// Toggle this to open/close signups without a redeploy
-const SIGNUP_OPEN = true;
-const EVENT_ID = "marathon_2v2";
+const { open: SIGNUP_OPEN, eventId: EVENT_ID } = siteConfig.signups;
 
 interface FormState {
     twitch: string;
@@ -95,8 +94,15 @@ export function EventsContent() {
                 }),
             });
 
-            if (!res.ok)
+            if (!res.ok) {
+                // 400s carry a specific reason (e.g. "Invalid field: tag"); show it instead of the generic message.
+                const data = await res.json().catch(() => null);
+                if (res.status === 400 && data?.error) {
+                    setError(`${data.error}. Please check the form.`);
+                    return;
+                }
                 throw new Error("Submission failed");
+            }
 
             setSubmitted(true);
             setSignupCount((prev) => (prev ?? 0) + 1);
@@ -112,11 +118,11 @@ export function EventsContent() {
             <div className="max-w-4xl mx-auto">
 
                 {/* Header */}
-                <p className="text-xs font-semibold text-gold-400 uppercase tracking-[3px] mb-3">
+                <p className="eyebrow mb-3">
                     What&apos;s coming
                 </p>
-                <h1 className="font-display font-extrabold text-7xl uppercase text-white mb-12 leading-none">
-                    Events<span className="text-outline-gold">.</span>
+                <h1 className="h-page mb-12">
+                    Events
                 </h1>
 
                 {/* Marathon */}
@@ -211,6 +217,7 @@ export function EventsContent() {
                                         </label>
                                         <input
                                             name="twitch"
+                                            maxLength={25}
                                             value={form.twitch}
                                             onChange={handleChange}
                                             type="text"
@@ -228,6 +235,7 @@ export function EventsContent() {
                                         </label>
                                         <input
                                             name="ign"
+                                            maxLength={30}
                                             value={form.ign}
                                             onChange={handleChange}
                                             type="text"
@@ -245,6 +253,7 @@ export function EventsContent() {
                                         </label>
                                         <input
                                             name="tag"
+                                            maxLength={13}
                                             value={form.tag}
                                             onChange={handleChange}
                                             type="text"
@@ -285,6 +294,7 @@ export function EventsContent() {
                                         </label>
                                         <input
                                             name="discord"
+                                            maxLength={40}
                                             value={form.discord}
                                             onChange={handleChange}
                                             type="text"
@@ -319,9 +329,7 @@ export function EventsContent() {
                                 <button
                                     type="submit"
                                     disabled={loading}
-                                    className="bg-gold-400 text-navy-900 font-display font-bold uppercase
-                             tracking-widest text-sm px-8 py-3 rounded-md
-                             hover:bg-gold-300 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+                                    className="btn-primary"
                                 >
                                     {loading ? "Submitting..." : "Submit Signup"}
                                 </button>

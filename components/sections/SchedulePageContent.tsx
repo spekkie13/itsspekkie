@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { siteConfig } from "@/lib/config";
 import { useLocale } from "@/lib/locale-context";
 import type { Locale } from "@/lib/translations";
@@ -56,12 +57,13 @@ export function SchedulePageContent() {
   return (
     <div className="pt-28 pb-20 px-6 min-h-screen">
       <div className="max-w-6xl mx-auto">
-        <p className="text-xs font-semibold text-gold-400 uppercase tracking-[3px] mb-3">
+        <p className="eyebrow mb-3">
           {t.schedulePage.eyebrow}
         </p>
-        <h1 className="font-display font-extrabold text-7xl uppercase text-white mb-10 leading-none">
-          {t.schedulePage.title}<span className="text-outline-gold">.</span>
+        <h1 className="h-page mb-4">
+          {t.schedulePage.title}
         </h1>
+        <Link href="/events" className="link-arrow mb-10">{t.events.allEvents}</Link>
 
         {/* Weekly overview */}
         <div className="mb-16">
@@ -91,7 +93,7 @@ export function SchedulePageContent() {
                   </p>
                   {isTodayCell && time && (
                     <span className="inline-flex items-center gap-1 mt-2 text-[9px] text-gold-400 uppercase tracking-widest">
-                      <span className="w-1 h-1 bg-gold-400 rounded-full animate-blink" />
+                      <span className="w-1 h-1 bg-gold-400 rounded-full live-dot" />
                       {t.schedulePage.today}
                     </span>
                   )}
@@ -141,9 +143,9 @@ export function SchedulePageContent() {
                       href={siteConfig.socials.twitch.url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="flex items-center gap-2 bg-gold-400 text-navy-900 font-display font-bold uppercase tracking-widest text-xs px-5 py-2.5 rounded-md hover:bg-gold-300 transition-colors whitespace-nowrap"
+                      className="btn-primary whitespace-nowrap"
                     >
-                      <span className="w-1.5 h-1.5 bg-navy-900 rounded-full animate-blink" />
+                      <span className="w-1.5 h-1.5 bg-navy-900 rounded-full live-dot" />
                       {t.schedulePage.watchLive}
                     </a>
                   )}

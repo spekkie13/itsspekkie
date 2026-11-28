@@ -11,10 +11,11 @@ export function Navbar() {
     const { locale, t, setLocale } = useLocale();
 
     const links = [
-        { label: t.nav.about,    href: "/about" },
-        { label: t.nav.schedule, href: "/schedule" },
-        { label: "Events",       href: "/events" },
-        { label: "Links",        href: "/links" },
+        { label: t.nav.about,  href: "/about" },
+        { label: t.nav.stream, href: "/schedule" },
+        { label: t.nav.code,   href: "/code" },
+        { label: t.nav.music,  href: "/music" },
+        { label: "Links",      href: "/links" },
     ];
 
     return (
@@ -31,7 +32,7 @@ export function Navbar() {
                         <Link
                             key={l.label}
                             href={l.href}
-                            className="text-xs uppercase tracking-widest text-white/50 hover:text-white transition-colors font-medium"
+                            className="text-sm font-medium text-white/55 hover:text-white transition-colors"
                         >
                             {l.label}
                         </Link>
@@ -40,7 +41,7 @@ export function Navbar() {
                     {/* Language toggle */}
                     <button
                         onClick={() => setLocale(locale === "en" ? "nl" : "en")}
-                        className="text-xs uppercase tracking-widest font-semibold text-white/30 hover:text-white transition-colors"
+                        className="text-sm font-medium text-white/35 hover:text-white transition-colors"
                         aria-label="Switch language"
                     >
                         {locale === "en" ? "NL" : "EN"}
@@ -52,8 +53,9 @@ export function Navbar() {
                 {/* Mobile hamburger */}
                 <button
                     onClick={() => setOpen(!open)}
-                    className="md:hidden text-white/60 hover:text-white"
+                    className="md:hidden -mr-2 p-2 text-white/60 hover:text-white"
                     aria-label="Toggle menu"
+                    aria-expanded={open}
                 >
                     <svg width="22" height="22" viewBox="0 0 22 22" fill="none">
                         {open ? (
@@ -67,20 +69,20 @@ export function Navbar() {
 
             {/* Mobile menu */}
             {open && (
-                <div className="md:hidden bg-navy-900 border-t border-white/5 px-6 py-4 flex flex-col gap-4">
+                <div className="menu-enter md:hidden bg-navy-900 border-t border-white/5 px-6 py-4 flex flex-col gap-1">
                     {links.map((l) => (
                         <Link
                             key={l.label}
                             href={l.href}
                             onClick={() => setOpen(false)}
-                            className="text-sm uppercase tracking-widest text-white/60 hover:text-white transition-colors font-medium"
+                            className="py-2 text-base font-medium text-white/70 hover:text-white transition-colors"
                         >
                             {l.label}
                         </Link>
                     ))}
                     <button
                         onClick={() => setLocale(locale === "en" ? "nl" : "en")}
-                        className="text-left text-sm uppercase tracking-widest text-white/30 hover:text-white transition-colors font-semibold"
+                        className="py-2 text-left text-base font-medium text-white/40 hover:text-white transition-colors"
                     >
                         {locale === "en" ? "NL" : "EN"}
                     </button>

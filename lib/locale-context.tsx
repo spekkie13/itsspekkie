@@ -23,6 +23,11 @@ export function LocaleProvider({ children }: { children: React.ReactNode }) {
     if (saved === "en" || saved === "nl") setLocaleState(saved);
   }, []);
 
+  // Keep <html lang> in sync for screen readers and translation tools.
+  useEffect(() => {
+    document.documentElement.lang = locale;
+  }, [locale]);
+
   const setLocale = (l: Locale) => {
     setLocaleState(l);
     localStorage.setItem("locale", l);

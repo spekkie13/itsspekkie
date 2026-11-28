@@ -11,20 +11,28 @@ export function Footer() {
 
         <div className="flex gap-5">
           <a href={siteConfig.socials.twitch.url} target="_blank" rel="noopener noreferrer"
-            className="text-xs text-white/40 hover:text-white transition-colors uppercase tracking-widest">
+            className="text-sm text-white/45 hover:text-white transition-colors">
             Twitch
           </a>
           <a href={siteConfig.socials.youtube.url} target="_blank" rel="noopener noreferrer"
-            className="text-xs text-white/40 hover:text-white transition-colors uppercase tracking-widest">
+            className="text-sm text-white/45 hover:text-white transition-colors">
             YouTube
           </a>
           <a href={siteConfig.socials.twitter.url} target="_blank" rel="noopener noreferrer"
-            className="text-xs text-white/40 hover:text-white transition-colors uppercase tracking-widest">
-            Twitter
+            className="text-sm text-white/45 hover:text-white transition-colors">
+            X
+          </a>
+          <a href={siteConfig.socials.github.url} target="_blank" rel="noopener noreferrer"
+            className="text-sm text-white/45 hover:text-white transition-colors">
+            GitHub
+          </a>
+          <a href={`mailto:${siteConfig.email}`}
+            className="text-sm text-white/45 hover:text-white transition-colors">
+            Contact
           </a>
         </div>
 
-        <p className="text-xs text-white/20">
+        <p className="text-sm text-white/30">
           © {new Date().getFullYear()} itsspekkie
         </p>
       </div>

@@ -12,16 +12,16 @@ export function EventsTeaser() {
 
         <div className="flex items-end justify-between mb-10">
           <div>
-            <p className="text-xs font-semibold text-gold-400 uppercase tracking-[3px] mb-2">
+            <p className="eyebrow mb-2">
               {t.events.eyebrow}
             </p>
-            <h2 className="font-display font-extrabold text-5xl uppercase text-white">
+            <h2 className="h-section">
               {t.events.title}
             </h2>
           </div>
           <Link
             href="/events"
-            className="hidden md:block text-xs text-white/40 uppercase tracking-widest hover:text-white transition-colors"
+            className="hidden md:inline-flex link-arrow"
           >
             {t.events.allEvents}
           </Link>
@@ -48,7 +48,7 @@ export function EventsTeaser() {
                 </span>
                 <Link
                   href="/events"
-                  className="text-xs font-semibold text-gold-400 uppercase tracking-widest hover:text-gold-300 transition-colors"
+                  className="link-arrow"
                 >
                   {t.events.details}
                 </Link>

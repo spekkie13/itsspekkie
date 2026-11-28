@@ -13,16 +13,16 @@ export function Schedule() {
       <div className="max-w-6xl mx-auto">
         <div className="flex items-end justify-between mb-10">
           <div>
-            <p className="text-xs font-semibold text-gold-400 uppercase tracking-[3px] mb-2">
+            <p className="eyebrow mb-2">
               {t.scheduleSection.eyebrow}
             </p>
-            <h2 className="font-display font-extrabold text-5xl uppercase text-white">
+            <h2 className="h-section">
               {t.scheduleSection.title}
             </h2>
           </div>
           <Link
             href="/schedule"
-            className="hidden md:block text-xs text-white/40 uppercase tracking-widest hover:text-white transition-colors"
+            className="hidden md:inline-flex link-arrow"
           >
             {t.scheduleSection.fullSchedule}
           </Link>
@@ -53,7 +53,7 @@ export function Schedule() {
                 </p>
                 {isLive && (
                   <span className="inline-flex items-center gap-1 mt-2 text-[9px] text-gold-400 uppercase tracking-widest">
-                    <span className="w-1 h-1 bg-gold-400 rounded-full animate-blink" />
+                    <span className="w-1 h-1 bg-gold-400 rounded-full live-dot" />
                     {t.scheduleSection.live}
                   </span>
                 )}
