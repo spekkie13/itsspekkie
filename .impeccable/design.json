@@ -1,0 +1,153 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-29T00:00:00Z",
+  "title": "Design System: itsspekkie",
+  "extensions": {
+    "colorMeta": {
+      "stream-yellow": { "role": "primary", "displayName": "Stream Yellow", "canonical": "#ffd400", "tonalRamp": ["#2e2600", "#524300", "#7a6400", "#a68800", "#d1ac00", "#ffd400", "#ffe14d", "#fff3b8"] },
+      "stream-yellow-hover": { "role": "primary", "displayName": "Hot Yellow", "canonical": "#ffe14d", "tonalRamp": ["#2e2900", "#524800", "#7a6b0d", "#a6911a", "#d1b72e", "#ffe14d", "#ffeb85", "#fff6c7"] },
+      "stage-black": { "role": "neutral", "displayName": "Stage Black", "canonical": "#111113", "tonalRamp": ["#09090a", "#111113", "#18181b", "#27272b", "#3f3f45", "#71717a", "#a1a1aa", "#f4f4f5"] },
+      "stage-raised": { "role": "neutral", "displayName": "Raised Surface", "canonical": "#18181b", "tonalRamp": ["#09090a", "#111113", "#18181b", "#27272b", "#3f3f45", "#71717a", "#a1a1aa", "#f4f4f5"] },
+      "stage-line": { "role": "neutral", "displayName": "Hairline", "canonical": "#27272b", "tonalRamp": ["#09090a", "#111113", "#18181b", "#27272b", "#3f3f45", "#71717a", "#a1a1aa", "#f4f4f5"] },
+      "ink": { "role": "neutral", "displayName": "Ink", "canonical": "#ffffff", "tonalRamp": ["rgba(255,255,255,0.05)", "rgba(255,255,255,0.15)", "rgba(255,255,255,0.4)", "rgba(255,255,255,0.55)", "rgba(255,255,255,0.6)", "rgba(255,255,255,0.7)", "rgba(255,255,255,0.8)", "#ffffff"] }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Display", "purpose": "The hero name only; inner-page titles use the same voice at clamp(48px, 8vw, 88px). Sentence case, balanced wrap." },
+      "headline": { "displayName": "Headline", "purpose": "One section heading per home screen; 36px on phones, 56px from md up." },
+      "title": { "displayName": "Title", "purpose": "Card names at 24px, project names in ruled lists at 20px." },
+      "body": { "displayName": "Body", "purpose": "Hero tagline and section leads at about 34rem; card copy steps down to 15px." },
+      "label": { "displayName": "Label", "purpose": "Buttons at 15px; nav and arrow links at 14px; live pill at 13px. Sentence case, no tracking." },
+      "data": { "displayName": "Data", "purpose": "Geist Mono for times, counts, handles, the email address and stack tags only. Tabular numerals." }
+    },
+    "shadows": [],
+    "motion": [
+      { "name": "ease-out", "value": "cubic-bezier(0.23, 1, 0.32, 1)", "purpose": "The system's one easing curve for presses, the arrow nudge, the entrance and the mobile menu." },
+      { "name": "press", "value": "transform 160ms var(--ease-out); scale(0.97) buttons, scale(0.99) whole cards", "purpose": "Pressed feedback on :active." },
+      { "name": "color-change", "value": "150ms ease", "purpose": "Background, border and text colour on hover." },
+      { "name": "arrow-nudge", "value": "transform 200ms var(--ease-out); translateX(3px)", "purpose": "Quiet arrow link on hover, fine pointers only." },
+      { "name": "reveal", "value": "500ms var(--ease-out); from opacity 0, translateY(8px)", "purpose": "The single entrance on load, applied to the hero copy blocks as wholes." },
+      { "name": "live-pulse", "value": "2s ease-in-out infinite; opacity to 0.35 at 50%", "purpose": "The live dot only." },
+      { "name": "menu-enter", "value": "200ms var(--ease-out); from opacity 0, translateY(-4px) via @starting-style", "purpose": "Mobile menu panel." },
+      { "name": "reduced-motion", "value": "reveal becomes a 300ms fade; pulse, presses, nudges and menu drop are off; smooth scroll off", "purpose": "prefers-reduced-motion: reduce." }
+    ],
+    "breakpoints": [
+      { "name": "sm", "value": "640px" },
+      { "name": "md", "value": "768px" },
+      { "name": "lg", "value": "1024px" },
+      { "name": "container", "value": "1232px wide, 24px minimum side margin" }
+    ],
+    "focus": { "value": "outline: 2px solid #ffd400; outline-offset: 3px; border-radius: 6px", "purpose": "Every :focus-visible element." },
+    "scrim": { "value": "backdrop-filter: blur(4px) over Stage Black at 85-90%", "purpose": "Legibility only: the fixed nav and the offline player's copy plate." }
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "The one action that matters on a screen: Watch live, Mail me.",
+      "html": "<button class=\"ds-btn-primary\">Watch live</button>",
+      "css": ".ds-btn-primary { display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 44px; padding: 0 20px; border: none; border-radius: 8px; background: #ffd400; color: #111113; font-family: 'Mona Sans', system-ui, sans-serif; font-size: 15px; font-weight: 500; cursor: pointer; transition: transform 160ms cubic-bezier(0.23, 1, 0.32, 1), background-color 150ms ease; } .ds-btn-primary:hover { background: #ffe14d; } .ds-btn-primary:active { transform: scale(0.97); } .ds-btn-primary:focus-visible { outline: 2px solid #ffd400; outline-offset: 3px; }"
+    },
+    {
+      "name": "Ghost Button",
+      "kind": "button",
+      "refersTo": "button-ghost",
+      "description": "The secondary action beside a primary: About me.",
+      "html": "<button class=\"ds-btn-ghost\">About me</button>",
+      "css": ".ds-btn-ghost { display: inline-flex; align-items: center; justify-content: center; height: 44px; padding: 0 20px; border: 1px solid rgba(255,255,255,0.15); border-radius: 8px; background: transparent; color: rgba(255,255,255,0.8); font-family: 'Mona Sans', system-ui, sans-serif; font-size: 15px; font-weight: 500; cursor: pointer; transition: transform 160ms cubic-bezier(0.23, 1, 0.32, 1), border-color 150ms ease, color 150ms ease; } .ds-btn-ghost:hover { border-color: rgba(255,255,255,0.3); color: #fff; } .ds-btn-ghost:active { transform: scale(0.97); } .ds-btn-ghost:focus-visible { outline: 2px solid #ffd400; outline-offset: 3px; }"
+    },
+    {
+      "name": "Quiet Arrow Link",
+      "kind": "custom",
+      "refersTo": "link-arrow",
+      "description": "Secondary navigation with a drawn arrow that nudges on hover.",
+      "html": "<a class=\"ds-link-arrow\" href=\"#\">Full schedule<svg width=\"14\" height=\"14\" viewBox=\"0 0 16 16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M3 8h10M9 4l4 4-4 4\"/></svg></a>",
+      "css": ".ds-link-arrow { display: inline-flex; align-items: center; gap: 4px; font-family: 'Mona Sans', system-ui, sans-serif; font-size: 14px; font-weight: 500; color: rgba(255,255,255,0.55); text-decoration: none; transition: color 150ms ease; } .ds-link-arrow svg { transition: transform 200ms cubic-bezier(0.23, 1, 0.32, 1); } .ds-link-arrow:hover { color: #fff; } .ds-link-arrow:hover svg { transform: translateX(3px); } .ds-link-arrow:focus-visible { outline: 2px solid #ffd400; outline-offset: 3px; border-radius: 6px; }"
+    },
+    {
+      "name": "Card",
+      "kind": "card",
+      "refersTo": "card",
+      "description": "Whole-card link on Raised Surface: the next event, the Music card.",
+      "html": "<a class=\"ds-card\" href=\"#\"><h3 class=\"ds-card-title\">Music</h3><p class=\"ds-card-body\">Songs, covers and the occasional live set.</p></a>",
+      "css": ".ds-card { display: block; padding: 36px; border: 1px solid #27272b; border-radius: 16px; background: #18181b; text-decoration: none; transition: transform 160ms cubic-bezier(0.23, 1, 0.32, 1), border-color 150ms ease; } .ds-card:hover { border-color: rgba(255,255,255,0.2); } .ds-card:active { transform: scale(0.99); } .ds-card:focus-visible { outline: 2px solid #ffd400; outline-offset: 3px; } .ds-card-title { margin: 0; font-family: 'Mona Sans', system-ui, sans-serif; font-size: 24px; font-weight: 500; color: #fff; } .ds-card-body { margin: 12px 0 0; font-family: 'Mona Sans', system-ui, sans-serif; font-size: 15px; line-height: 1.625; color: rgba(255,255,255,0.7); }"
+    },
+    {
+      "name": "Ruled List Row",
+      "kind": "custom",
+      "refersTo": "list-row",
+      "description": "Projects and platforms as rows between hairlines, with mono metadata on the right.",
+      "html": "<ul class=\"ds-rows\"><li><a class=\"ds-row\" href=\"#\"><span class=\"ds-row-name\">Stream overlay</span><span class=\"ds-row-meta\">React · TypeScript · Vite</span></a></li><li><a class=\"ds-row\" href=\"#\"><span class=\"ds-row-name\">GitHub</span><span class=\"ds-row-meta\">itsspekkie</span></a></li></ul>",
+      "css": ".ds-rows { list-style: none; margin: 0; padding: 0; border-top: 1px solid #27272b; } .ds-rows li { border-bottom: 1px solid #27272b; } .ds-row { display: flex; align-items: center; gap: 24px; padding: 20px 8px; border-radius: 8px; text-decoration: none; transition: background-color 150ms ease; } .ds-row:hover { background: #18181b; } .ds-row:focus-visible { outline: 2px solid #ffd400; outline-offset: 3px; } .ds-row-name { font-family: 'Mona Sans', system-ui, sans-serif; font-size: 20px; font-weight: 500; color: #fff; } .ds-row-meta { margin-left: auto; font-family: 'Geist Mono', ui-monospace, monospace; font-size: 14px; color: rgba(255,255,255,0.6); }"
+    },
+    {
+      "name": "Schedule Cell",
+      "kind": "custom",
+      "refersTo": "schedule-cell",
+      "description": "A day in the week; today is a brighter white hairline, never yellow; off days are dashed.",
+      "html": "<div class=\"ds-days\"><div class=\"ds-day\"><p class=\"ds-day-name\">Tue</p><p class=\"ds-day-time\">20:00</p></div><div class=\"ds-day ds-day-today\"><p class=\"ds-day-name\">Fri</p><p class=\"ds-day-time\">20:00</p><p class=\"ds-day-note\">Today</p></div><div class=\"ds-day ds-day-off\"><p class=\"ds-day-name\">Sat</p><p class=\"ds-day-time\">–</p></div></div>",
+      "css": ".ds-days { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; } .ds-day { padding: 20px 16px; border: 1px solid #27272b; border-radius: 12px; background: #18181b; } .ds-day p { margin: 0; } .ds-day-name { font-family: 'Mona Sans', system-ui, sans-serif; font-size: 14px; color: rgba(255,255,255,0.6); } .ds-day-time { margin-top: 8px !important; font-family: 'Geist Mono', ui-monospace, monospace; font-size: 18px; font-variant-numeric: tabular-nums; color: #fff; } .ds-day-note { margin-top: 8px !important; font-family: 'Mona Sans', system-ui, sans-serif; font-size: 12px; color: rgba(255,255,255,0.8); } .ds-day-today { border-color: rgba(255,255,255,0.4); } .ds-day-off { background: transparent; border-style: dashed; } .ds-day-off .ds-day-time { color: rgba(255,255,255,0.55); }"
+    },
+    {
+      "name": "Live Pill",
+      "kind": "chip",
+      "refersTo": "live-pill",
+      "description": "Nav status: grey when offline, yellow with a pulsing dot when live.",
+      "html": "<a class=\"ds-pill\" href=\"#\"><span class=\"ds-pill-dot\"></span>Offline</a> <a class=\"ds-pill ds-pill-live\" href=\"#\"><span class=\"ds-pill-dot\"></span>Live</a>",
+      "css": ".ds-pill { display: inline-flex; align-items: center; gap: 8px; padding: 4px 12px; border: 1px solid rgba(255,255,255,0.1); border-radius: 9999px; background: rgba(255,255,255,0.05); color: rgba(255,255,255,0.65); font-family: 'Mona Sans', system-ui, sans-serif; font-size: 13px; font-weight: 500; text-decoration: none; transition: background-color 150ms ease, color 150ms ease; } .ds-pill:hover { background: rgba(255,255,255,0.1); color: rgba(255,255,255,0.8); } .ds-pill-dot { width: 6px; height: 6px; border-radius: 9999px; background: rgba(255,255,255,0.3); } .ds-pill-live { background: rgba(255,212,0,0.1); border-color: rgba(255,212,0,0.3); color: #ffd400; } .ds-pill-live:hover { background: rgba(255,212,0,0.2); color: #ffd400; } .ds-pill-live .ds-pill-dot { background: #ffd400; animation: ds-pulse 2s ease-in-out infinite; } @keyframes ds-pulse { 50% { opacity: 0.35; } } @media (prefers-reduced-motion: reduce) { .ds-pill-live .ds-pill-dot { animation: none; } } .ds-pill:focus-visible { outline: 2px solid #ffd400; outline-offset: 3px; }"
+    },
+    {
+      "name": "Navigation",
+      "kind": "nav",
+      "refersTo": "nav",
+      "description": "Fixed 56px bar on a near-opaque scrim: wordmark, quiet links, language toggle, live pill.",
+      "html": "<nav class=\"ds-nav\"><a class=\"ds-nav-mark\" href=\"#\"><span>its</span>spekkie</a><div class=\"ds-nav-links\"><a href=\"#\">About</a><a href=\"#\">Stream</a><a href=\"#\">Code</a><a href=\"#\">Music</a><a href=\"#\">NL</a></div></nav>",
+      "css": ".ds-nav { display: flex; align-items: center; justify-content: space-between; height: 56px; padding: 0 24px; background: rgba(17,17,19,0.9); -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); border-bottom: 1px solid rgba(255,255,255,0.05); } .ds-nav-mark { font-family: 'Mona Sans', system-ui, sans-serif; font-size: 20px; font-weight: 500; color: #fff; text-decoration: none; } .ds-nav-mark span { color: rgba(255,255,255,0.5); } .ds-nav-links { display: flex; gap: 24px; } .ds-nav-links a { font-family: 'Mona Sans', system-ui, sans-serif; font-size: 14px; font-weight: 500; color: rgba(255,255,255,0.55); text-decoration: none; transition: color 150ms ease; } .ds-nav-links a:hover { color: #fff; } .ds-nav a:focus-visible { outline: 2px solid #ffd400; outline-offset: 3px; border-radius: 6px; }"
+    },
+    {
+      "name": "Offline Stream Frame",
+      "kind": "custom",
+      "refersTo": "stream-frame",
+      "description": "The hero's 16:9 frame when offline: last broadcast's frame with a compact copy plate.",
+      "html": "<div class=\"ds-frame\"><div class=\"ds-frame-img\"></div><div class=\"ds-plate\"><p class=\"ds-plate-title\">Offline right now</p><p class=\"ds-plate-next\">Next stream: <span>tonight 20:00</span></p></div></div>",
+      "css": ".ds-frame { position: relative; aspect-ratio: 16 / 9; overflow: hidden; border: 1px solid #27272b; border-radius: 16px; background: #18181b; } .ds-frame-img { position: absolute; inset: 0; background: #27272b; } .ds-plate { position: absolute; left: 20px; bottom: 20px; max-width: 28rem; padding: 16px; border-radius: 12px; background: rgba(17,17,19,0.85); -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); } .ds-plate p { margin: 0; } .ds-plate-title { font-family: 'Mona Sans', system-ui, sans-serif; font-size: 20px; font-weight: 500; color: #fff; } .ds-plate-next { font-family: 'Mona Sans', system-ui, sans-serif; font-size: 14px; color: rgba(255,255,255,0.6); } .ds-plate-next span { font-family: 'Geist Mono', ui-monospace, monospace; color: #fff; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Lit Stage",
+    "overview": "A dark room with one light on. The home page is the creator hub every visitor already knows how to use, built with the finish of linear.app and the plain-spoken confidence of figma.com and x.ai. The arrangement follows the category standard on purpose: big intro with the stream beside it, the schedule, the work, then a way to get in touch. The personality comes from the stream's own brand rather than from effects. Stream yellow marks what is live, what to press and where focus is. Spekkie the mascot is the only illustration.\n\nDensity is calm. Each home section fills one screen, carries one idea and holds a handful of elements that each do a real job. Surfaces are near-black and flat. Depth comes from one lighter surface and hairline borders, and white ink at stepped opacities sets the hierarchy. The site should look as if one careful person made it, which is true.\n\nRejected on purpose: the neon gamer look (glows, blurred colour orbs, gradients), uppercase condensed type, brand-coloured card tints, and decoration that carries no information.",
+    "keyCharacteristics": [
+      "Near-black ground, white ink, one yellow accent that has a job.",
+      "Sentence-case Mona Sans headlines at large sizes with tight tracking; Geist Mono only for times, counts, handles and stack tags.",
+      "Real things on screen: the Twitch player or its last broadcast, real numbers, real project names, the mascot's own emotes.",
+      "Quiet, fast motion that answers the pointer; one entrance on load and nothing else moves for show."
+    ],
+    "rules": [
+      { "name": "The One Light Rule", "body": "Stream Yellow appears only on live state, the primary action and focus. If something yellow is neither live, pressable nor focused, it is wrong. The schedule's \"today\" cell proves the rule: it is marked with a brighter white/40 border and a \"today\" label, not with yellow.", "section": "colors" },
+      { "name": "The No-Violet Rule", "body": "No violet or lavender in the site's own design. Twitch's purple survives only inside the Twitch glyph, because a third-party mark keeps its own colour.", "section": "colors" },
+      { "name": "The Sentence Case Rule", "body": "No uppercase headlines, no wide-tracked labels, no eyebrow or kicker line above a heading. Hierarchy comes from size, weight and opacity.", "section": "typography" },
+      { "name": "The Mono Means Data Rule", "body": "Geist Mono is used only for things you could put in a spreadsheet or a terminal: times, numbers, handles, addresses, tags. Never for prose, labels or headings.", "section": "typography" },
+      { "name": "The No-Glow Rule", "body": "No glows, blurred colour blobs, gradients or decorative glass. A dark stage stays dark; the yellow does the lighting.", "section": "elevation" },
+      { "name": "The Scrim-Only Blur Rule", "body": "A backdrop blur is allowed only where text must stay legible over content behind it, and the surface stays nearly opaque. If removing the blur would not hurt legibility, it should not be there.", "section": "elevation" }
+    ],
+    "dos": [
+      "Do keep Stream Yellow to live state, the primary action and focus; mark \"today\" and other emphasis with white opacity and a brighter hairline.",
+      "Do show the real stream in the hero: the Twitch player when live, the last broadcast's frame with a copy plate when offline, the mascot when there is nothing else.",
+      "Do use the mascot rasters in `public/mascot/` (spekkie-hi, spekkie-focus) where a person-shaped moment is needed, at 48px or larger so the bold outlines still read. They are locked brand masters with provenance embedded.",
+      "Do use the platform icons from PlatformIcons in their real colours, on the glyph only.",
+      "Do keep every home section to one screen, inside the single 1232px container, divided by hairlines.",
+      "Do keep motion small and answering: buttons press to 0.97, whole cards to 0.99, arrows nudge 2px to 3px, one entrance on load (8px rise and fade over 500ms for the hero copy as a whole), and under reduced motion only a 300ms fade remains.",
+      "Do give every interactive element a 44px tap target and the yellow 2px focus ring at a 3px offset."
+    ],
+    "donts": [
+      "Don't use neon glows, blurred colour orbs, gradients, box-shadows or decorative glass.",
+      "Don't use backdrop blur except as a near-opaque legibility scrim behind text over content.",
+      "Don't set headlines or labels in uppercase or with wide tracking, and don't put an eyebrow or kicker line above a heading.",
+      "Don't use Geist Mono for prose, labels or headings.",
+      "Don't tint cards, rows or borders in a platform's brand colour.",
+      "Don't use violet or lavender, or the retired navy (#071038) and gold (#f5c200).",
+      "Don't redraw, restyle or recolour Spekkie or the S mark; use the locked masters.",
+      "Don't fade sections in on scroll, use parallax or move anything just because the page scrolled."
+    ]
+  }
+}

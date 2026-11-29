@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { siteConfig } from "@/lib/config";
 import { useLocale } from "@/lib/locale-context";
 
@@ -7,42 +8,56 @@ export function CodeContent() {
   const { t } = useLocale();
 
   return (
-    <div className="pt-28 pb-20 px-6 min-h-screen">
-      <div className="max-w-4xl mx-auto">
-        <p className="eyebrow mb-3">{t.code.eyebrow}</p>
+    <div className="wrap min-h-screen pb-20 pt-28">
+      <div className="max-w-6xl">
         <h1 className="h-page mb-6">{t.code.title}</h1>
         <p className="max-w-2xl text-lg text-white/60 leading-relaxed mb-14">{t.code.intro}</p>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
           {siteConfig.projects.map((p) => (
             <article
               key={p.id}
-              className="flex flex-col rounded-xl border border-white/[0.08] bg-white/[0.03] p-6"
+              id={p.id}
+              className={p.id === "overlay"
+                ? "grid overflow-hidden rounded-2xl bg-[#f2eee4] text-stage md:col-span-full md:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]"
+                : "flex flex-col rounded-xl border border-stage-line bg-stage-raised"}
             >
-              <h2 className="font-display font-bold text-2xl text-white mb-2">{p.name}</h2>
-              <p className="text-[15px] text-white/60 leading-relaxed mb-5">{t.code.projects[p.id]}</p>
+              {p.id === "overlay" && (
+                <Image
+                  src="/projects/stream-overlay.jpg"
+                  alt={t.work.overlayPreview}
+                  width={1280}
+                  height={720}
+                  sizes="(min-width: 768px) 60vw, 100vw"
+                  className="aspect-video h-full w-full object-cover"
+                />
+              )}
+              <div className="flex flex-1 flex-col justify-center p-6 sm:p-8">
+                <h2 className="mb-2 text-2xl font-semibold tracking-tight">{p.name}</h2>
+                <p className="mb-5 text-[15px] leading-relaxed opacity-80">{t.code.projects[p.id]}</p>
 
-              <ul className="flex flex-wrap gap-1.5 mb-6">
-                {p.stack.map((s) => (
-                  <li key={s} className="text-xs text-white/55 bg-white/[0.05] rounded-md px-2 py-1">
-                    {s}
-                  </li>
-                ))}
-              </ul>
+                <ul className="mb-4 flex flex-wrap gap-x-3 gap-y-1">
+                  {p.stack.map((s) => (
+                    <li key={s} className="font-mono text-xs opacity-80">
+                      {s}
+                    </li>
+                  ))}
+                </ul>
 
-              <div className="mt-auto flex items-center gap-5">
-                {p.live && (
-                  <a href={p.live} target="_blank" rel="noopener noreferrer" className="link-arrow">
-                    {t.code.live}
-                  </a>
-                )}
-                {p.repo ? (
-                  <a href={p.repo} target="_blank" rel="noopener noreferrer" className="link-arrow">
-                    {t.code.source}
-                  </a>
-                ) : (
-                  <span className="text-sm text-white/30">{t.code.privateRepo}</span>
-                )}
+                <div className="mt-auto flex flex-wrap items-center gap-x-5">
+                  {p.live && (
+                    <a href={p.live} target="_blank" rel="noopener noreferrer" className="link-arrow min-h-11">
+                      {t.code.live}
+                    </a>
+                  )}
+                  {p.repo ? (
+                    <a href={p.repo} target="_blank" rel="noopener noreferrer" className="link-arrow min-h-11">
+                      {t.code.source}
+                    </a>
+                  ) : (
+                    <span className="text-sm opacity-75">{t.code.privateRepo}</span>
+                  )}
+                </div>
               </div>
             </article>
           ))}

@@ -24,26 +24,39 @@ async function getTwitchToken(): Promise<string> {
     return tokenCache.token;
 }
 
+async function helix(path: string, token: string, revalidate: number) {
+    const res = await fetch(`https://api.twitch.tv/helix/${path}`, {
+        headers: { Authorization: `Bearer ${token}`, "Client-Id": process.env.TWITCH_CLIENT_ID! },
+        next: { revalidate },
+    });
+    return (await res.json()).data ?? [];
+}
+
+// Latest past broadcast, so the offline player can show real footage instead of an empty frame.
+async function latestVod(channel: string, token: string) {
+    const [user] = await helix(`users?login=${channel}`, token, 86400);
+    if (!user) return null;
+    const [video] = await helix(`videos?user_id=${user.id}&type=archive&first=1`, token, 3600);
+    // thumbnail_url is empty while Twitch is still processing a fresh VOD.
+    if (!video?.thumbnail_url) return null;
+    return {
+        url: video.url as string,
+        title: video.title as string,
+        thumbnail: (video.thumbnail_url as string).replace("%{width}", "640").replace("%{height}", "360"),
+    };
+}
+
 export async function GET() {
     if (!process.env.TWITCH_CLIENT_ID || !process.env.TWITCH_CLIENT_SECRET) {
-        return NextResponse.json({ isLive: false });
+        return NextResponse.json({ isLive: false, vod: null });
     }
     try {
         const token = await getTwitchToken();
         const channel = process.env.TWITCH_CHANNEL ?? "itsSpekkie";
-        const res = await fetch(
-            `https://api.twitch.tv/helix/streams?user_login=${channel}`,
-            {
-                headers: {
-                    Authorization: `Bearer ${token}`,
-                    "Client-Id": process.env.TWITCH_CLIENT_ID,
-                },
-                next: { revalidate: 60 },
-            }
-        );
-        const data = await res.json();
-        return NextResponse.json({ isLive: (data.data?.length ?? 0) > 0 });
+        const isLive = (await helix(`streams?user_login=${channel}`, token, 60)).length > 0;
+        const vod = isLive ? null : await latestVod(channel, token).catch(() => null);
+        return NextResponse.json({ isLive, vod });
     } catch {
-        return NextResponse.json({ isLive: false });
+        return NextResponse.json({ isLive: false, vod: null });
     }
 }

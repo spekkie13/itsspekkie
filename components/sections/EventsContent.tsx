@@ -114,30 +114,27 @@ export function EventsContent() {
     };
 
     return (
-        <div className="pt-28 pb-20 px-6 min-h-screen">
-            <div className="max-w-4xl mx-auto">
+        <div className="wrap min-h-screen py-28">
+            <div className="max-w-4xl">
 
                 {/* Header */}
-                <p className="eyebrow mb-3">
-                    What&apos;s coming
-                </p>
                 <h1 className="h-page mb-12">
                     Events
                 </h1>
 
                 {/* Marathon */}
                 <div className="mb-16">
-                    <div className="flex items-center justify-between mb-1">
-                        <h2 className="font-display font-extrabold text-4xl uppercase text-white">
-                            ⏱️ 7-Year Marathon
+                    <div className="mb-2 flex flex-wrap items-baseline gap-x-6 gap-y-2">
+                        <h2 className="h-section">
+                            7-Year Marathon
                         </h2>
-                        <span className="text-xs font-semibold text-gold-400 uppercase tracking-widest">
-              Jun 28 – Jul 12, 2025
+                        <span className="font-mono text-sm text-white/70">
+              Jun 28 – Jul 12, 2026
             </span>
                     </div>
-                    <p className="text-white/30 text-sm mb-6">Announced May 18th · Marathon starts June 28th</p>
+                    <p className="text-white/60 text-sm mb-6">Announced May 18th · Marathon starts June 28th</p>
 
-                    <p className="text-white/60 text-sm leading-relaxed mb-6">
+                    <p className="mb-6 max-w-[70ch] leading-relaxed text-white/80">
                         A 2-week community-powered marathon stream. The timer starts at 7 hours as a nod to
                         7 years of streaming. It ticks down in real time — the only way to keep it alive is
                         for the community to support through subs, bits, donations and in-game challenges.
@@ -146,34 +143,34 @@ export function EventsContent() {
 
                     <ul className="space-y-2 mb-10">
                         {marathonDetails.map((d) => (
-                            <li key={d} className="flex items-center gap-3 text-sm text-white/50">
-                                <span className="w-1.5 h-1.5 bg-gold-400 rotate-45 shrink-0 inline-block" />
+                            <li key={d} className="flex items-start gap-3 text-sm text-white/70">
+                                <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-white/50" />
                                 {d}
                             </li>
                         ))}
                     </ul>
 
                     {/* Timer table */}
-                    <h3 className="font-display font-bold text-xl uppercase text-white mb-4 tracking-wide">
+                    <h3 className="font-display font-semibold text-xl text-white mb-4">
                         How to add time
                     </h3>
-                    <p className="text-white/40 text-sm mb-5">
+                    <p className="text-white/70 text-sm mb-5">
                         Same rates apply on the announcement stream (May 18th) and during the full marathon.
                     </p>
-                    <div className="overflow-x-auto mb-16">
+                    <div className="mb-12 overflow-x-auto rounded-xl border border-stage-line">
                         <table className="w-full text-sm border-collapse">
                             <thead>
-                            <tr className="bg-gold-400/10 border border-gold-400/20">
-                                <th className="text-left px-4 py-2 font-display font-bold uppercase tracking-wide text-gold-400">Action</th>
-                                <th className="text-left px-4 py-2 font-display font-bold uppercase tracking-wide text-gold-400">Time Added</th>
+                            <tr className="bg-stage-raised">
+                                <th scope="col" className="text-left px-4 py-3 font-medium text-white">Action</th>
+                                <th scope="col" className="text-left px-4 py-3 font-medium text-white">Time Added</th>
                             </tr>
                             </thead>
                             <tbody>
-                            {timerTable.map(({ action, time }, i) => (
+                            {timerTable.map(({ action, time }) => (
                                 <tr key={action}
-                                    className={`border border-white/[0.06] ${i % 2 === 0 ? "bg-white/[0.02]" : ""}`}>
+                                    className="border-t border-stage-line">
                                     <td className="px-4 py-2 text-white/70">{action}</td>
-                                    <td className="px-4 py-2 text-gold-400 font-semibold">{time}</td>
+                                    <td className="px-4 py-2 font-mono tabular-nums text-white">{time}</td>
                                 </tr>
                             ))}
                             </tbody>
@@ -181,29 +178,29 @@ export function EventsContent() {
                     </div>
 
                     {/* 2v2 Signup */}
-                    <div id="signup" className="bg-white/[0.03] border border-gold-400/20 rounded-xl p-8">
-                        <h3 className="font-display font-extrabold text-3xl uppercase text-white mb-1">
-                            🆚 2v2 Tournament Signup
+                    <div id="signup" className="rounded-2xl border border-stage-line bg-stage-raised p-5 sm:p-8">
+                        <h3 className="font-display font-medium text-3xl text-white mb-1">
+                            2v2 tournament signup
                         </h3>
-                        <p className="text-white/40 text-sm mb-2">
+                        <p className="text-white/70 text-sm mb-2">
                             Legend mode · Part of the marathon stream
                         </p>
 
                         {SIGNUP_OPEN && signupCount !== null && (
-                            <p className="text-gold-400 text-sm font-semibold mb-8">
+                            <p className="mb-6 text-sm font-medium text-white/70">
                                 {signupCount} {signupCount === 1 ? "player" : "players"} signed up so far
                             </p>
                         )}
 
                         {!SIGNUP_OPEN ? (
                             <div className="bg-white/[0.03] border border-white/10 rounded-lg px-6 py-4 inline-block">
-                                <p className="font-display font-bold text-xl uppercase text-white/40 tracking-wide">
+                                <p className="font-display font-semibold text-xl text-white/70">
                                     Signups not open yet — check back soon
                                 </p>
                             </div>
                         ) : submitted ? (
-                            <div className="bg-gold-400/10 border border-gold-400/30 rounded-lg px-6 py-4 inline-block">
-                                <p className="font-display font-bold text-xl uppercase text-gold-400 tracking-wide">
+                            <div role="status" className="bg-stage border border-white/30 rounded-lg px-6 py-4 inline-block">
+                                <p className="font-display font-medium text-xl text-white">
                                     ✓ You&apos;re signed up! See you on June 28th.
                                 </p>
                             </div>
@@ -212,10 +209,11 @@ export function EventsContent() {
                                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
 
                                     <div className="flex flex-col gap-2">
-                                        <label className="text-xs font-semibold text-white/40 uppercase tracking-widest">
+                                        <label htmlFor="signup-twitch" className="text-xs font-semibold text-white/70">
                                             Twitch / Display Name
                                         </label>
                                         <input
+                                            id="signup-twitch"
                                             name="twitch"
                                             maxLength={25}
                                             value={form.twitch}
@@ -223,17 +221,16 @@ export function EventsContent() {
                                             type="text"
                                             placeholder="e.g. itsSpekkie"
                                             required
-                                            className="bg-white/[0.04] border border-white/10 rounded-md text-white text-sm
-                                 px-4 py-3 outline-none focus:border-gold-400/50 focus:bg-gold-400/[0.03]
-                                 transition-colors placeholder:text-white/20"
+                                            className="min-h-11 w-full rounded-lg border border-white/20 bg-stage px-3 text-base text-white placeholder:text-white/60 sm:text-sm"
                                         />
                                     </div>
 
                                     <div className="flex flex-col gap-2">
-                                        <label className="text-xs font-semibold text-white/40 uppercase tracking-widest">
+                                        <label htmlFor="signup-ign" className="text-xs font-semibold text-white/70">
                                             In-Game Name (IGN)
                                         </label>
                                         <input
+                                            id="signup-ign"
                                             name="ign"
                                             maxLength={30}
                                             value={form.ign}
@@ -241,17 +238,16 @@ export function EventsContent() {
                                             type="text"
                                             placeholder="Your CoC player name"
                                             required
-                                            className="bg-white/[0.04] border border-white/10 rounded-md text-white text-sm
-                                 px-4 py-3 outline-none focus:border-gold-400/50 focus:bg-gold-400/[0.03]
-                                 transition-colors placeholder:text-white/20"
+                                            className="min-h-11 w-full rounded-lg border border-white/20 bg-stage px-3 text-base text-white placeholder:text-white/60 sm:text-sm"
                                         />
                                     </div>
 
                                     <div className="flex flex-col gap-2">
-                                        <label className="text-xs font-semibold text-white/40 uppercase tracking-widest">
+                                        <label htmlFor="signup-tag" className="text-xs font-semibold text-white/70">
                                             Player Tag
                                         </label>
                                         <input
+                                            id="signup-tag"
                                             name="tag"
                                             maxLength={13}
                                             value={form.tag}
@@ -259,24 +255,21 @@ export function EventsContent() {
                                             type="text"
                                             placeholder="#ABC123"
                                             required
-                                            className="bg-white/[0.04] border border-white/10 rounded-md text-white text-sm
-                                 px-4 py-3 outline-none focus:border-gold-400/50 focus:bg-gold-400/[0.03]
-                                 transition-colors placeholder:text-white/20"
+                                            className="min-h-11 w-full rounded-lg border border-white/20 bg-stage px-3 text-base text-white placeholder:text-white/60 sm:text-sm"
                                         />
                                     </div>
 
                                     <div className="flex flex-col gap-2">
-                                        <label className="text-xs font-semibold text-white/40 uppercase tracking-widest">
+                                        <label htmlFor="signup-th" className="text-xs font-semibold text-white/70">
                                             Town Hall Level
                                         </label>
                                         <select
+                                            id="signup-th"
                                             name="th"
                                             value={form.th}
                                             onChange={handleChange}
                                             required
-                                            className="bg-white/[0.04] border border-white/10 rounded-md text-white text-sm
-                                 px-4 py-3 outline-none focus:border-gold-400/50 transition-colors
-                                 appearance-none cursor-pointer"
+                                            className="min-h-11 w-full cursor-pointer rounded-lg border border-white/20 bg-stage px-3 text-base text-white sm:text-sm"
                                         >
                                             <option value="" disabled>Select TH level</option>
                                             {Array.from({ length: 9 }, (_, i) => i + 10).map((th) => (
@@ -286,22 +279,21 @@ export function EventsContent() {
                                     </div>
 
                                     <div className="flex flex-col gap-2 sm:col-span-2">
-                                        <label className="text-xs font-semibold text-white/40 uppercase tracking-widest">
+                                        <label htmlFor="signup-discord" className="text-xs font-semibold text-white/70">
                                             Discord Username{" "}
-                                            <span className="normal-case tracking-normal font-normal text-white/25">
+                                            <span className="normal-case tracking-normal font-normal text-white/60">
                         (optional)
                       </span>
                                         </label>
                                         <input
+                                            id="signup-discord"
                                             name="discord"
                                             maxLength={40}
                                             value={form.discord}
                                             onChange={handleChange}
                                             type="text"
                                             placeholder="e.g. spekkie"
-                                            className="bg-white/[0.04] border border-white/10 rounded-md text-white text-sm
-                                 px-4 py-3 outline-none focus:border-gold-400/50 focus:bg-gold-400/[0.03]
-                                 transition-colors placeholder:text-white/20"
+                                            className="min-h-11 w-full rounded-lg border border-white/20 bg-stage px-3 text-base text-white placeholder:text-white/60 sm:text-sm"
                                         />
                                     </div>
                                 </div>
@@ -313,9 +305,9 @@ export function EventsContent() {
                                         checked={form.agreed}
                                         onChange={handleChange}
                                         required
-                                        className="mt-1 w-4 h-4 accent-yellow-400 cursor-pointer shrink-0"
+                                        className="mt-1 w-4 h-4 accent-white cursor-pointer shrink-0"
                                     />
-                                    <span className="text-sm text-white/40 leading-relaxed">
+                                    <span className="text-sm text-white/70 leading-relaxed">
                     I confirm I will be available during the{" "}
                                         <strong className="text-white">marathon stream (June 28th – July 12th)</strong>{" "}
                                         for the 2v2 tournament.
@@ -323,7 +315,7 @@ export function EventsContent() {
                                 </label>
 
                                 {error && (
-                                    <p className="text-red-400 text-sm">{error}</p>
+                                    <p role="alert" className="text-red-400 text-sm">{error}</p>
                                 )}
 
                                 <button

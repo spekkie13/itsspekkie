@@ -17,20 +17,20 @@ export const siteConfig = {
     },
 
     // Paste your Spotify artist/album/track URL (open.spotify.com/...). /music shows a "coming soon" state while null.
-    spotify: null as string | null,
+    spotify: "https://open.spotify.com/artist/6WaKXXlJFI60k3ebxyrSZy" as string | null,
 
     // Descriptions live in translations (t.code.projects[id]) so they switch language.
     projects: [
         { id: "overlay",     name: "Stream overlay",   stack: ["React", "TypeScript", "Vite", "OBS"],                        repo: null,                                                 live: null },
         { id: "site",        name: "itsspekkie.com",   stack: ["Next.js", "TypeScript", "Tailwind", "Twitch API"],          repo: "https://github.com/spekkie13/itsspekkie",           live: "https://itsspekkie.com" },
-        { id: "neuroflow",   name: "NeuroFlow",        stack: ["React Native", "Expo", "Supabase", "TypeScript"],          repo: "https://github.com/spekkie13/NeuroFlow",            live: "https://neuro-flow-tau.vercel.app" },
+        { id: "neuroflow",   name: "NeuroFlow",        stack: ["React Native", "Expo", "Supabase", "TypeScript"],          repo: "https://github.com/spekkie13/NeuroFlow",            live: "https://neuroflow.itsspekkie.com/" },
         { id: "betterbudget", name: "BetterBudget API", stack: ["Next.js", "Drizzle", "PostgreSQL", "Zod", "Vitest"],        repo: "https://github.com/spekkie13/BetterBudgetAPIV2",    live: "https://better-budget-api-v2.vercel.app" },
     ] as const,
 
     // Update by hand now and then. "Projects" is counted from `projects` above.
     stats: {
         twitchFollowers: "2.5K",
-        youtubeSubs: "350+",
+        youtubeSubs: "400+",
         yearsCreating: "7+",
     },
 
@@ -45,7 +45,7 @@ export const siteConfig = {
     ],
 
     // Shared by the events page and /api/signup, so closing here also stops the API accepting sign-ups.
-    signups: { eventId: "marathon_2v2", open: true },
+    signups: { eventId: "marathon_2v2", open: false },
 
     merch: {
         shop: null,

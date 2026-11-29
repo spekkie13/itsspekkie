@@ -4,65 +4,58 @@ import Link from "next/link";
 import { siteConfig } from "@/lib/config";
 import { useLocale } from "@/lib/locale-context";
 
+// Home "Stream" screen: the weekly schedule plus the next community event.
 export function Schedule() {
   const { t } = useLocale();
   const today = new Date().toLocaleDateString("en-US", { weekday: "short" });
 
   return (
-    <section className="py-20 px-6">
-      <div className="max-w-6xl mx-auto">
-        <div className="flex items-end justify-between mb-10">
-          <div>
-            <p className="eyebrow mb-2">
-              {t.scheduleSection.eyebrow}
-            </p>
-            <h2 className="h-section">
-              {t.scheduleSection.title}
-            </h2>
-          </div>
-          <Link
-            href="/schedule"
-            className="hidden md:inline-flex link-arrow"
-          >
+    <section className="border-t border-stage-line py-10 md:py-14">
+      <div className="wrap">
+        <div className="mb-6 flex flex-wrap items-end justify-between gap-6">
+          <h2 className="h-section">{t.scheduleSection.title}</h2>
+          <Link href="/schedule" className="link-arrow min-h-11">
             {t.scheduleSection.fullSchedule}
           </Link>
         </div>
 
-        <div className="grid grid-cols-7 gap-2">
-          {siteConfig.schedule.map(({ day, time }) => {
+        {/* Phones list only the stream days; the full week reads at tablet width and up. */}
+        <div className="grid grid-cols-3 gap-2 md:grid-cols-7">
+          {siteConfig.schedule.map(({ day, time }, i) => {
             const isToday = day === today;
-            const isLive = isToday && time !== null;
-
             return (
               <div
                 key={day}
                 className={[
-                  "rounded-lg p-4 text-center border transition-colors",
-                  time
-                    ? isLive
-                      ? "bg-gold-400/15 border-gold-400/40"
-                      : "bg-white/[0.04] border-white/[0.08]"
-                    : "bg-transparent border-white/[0.04] opacity-50",
+                  "rounded-xl border px-3 py-3 sm:px-4",
+                  time ? "bg-stage-raised" : "max-md:hidden border-dashed",
+                  isToday && time ? "border-white/40" : "border-stage-line",
                 ].join(" ")}
               >
-                <p className={`text-[10px] uppercase tracking-widest mb-2 font-semibold ${time ? (isLive ? "text-gold-400" : "text-white/50") : "text-white/20"}`}>
-                  {day}
+                <p className="text-sm text-white/60">{t.days[i]}</p>
+                <p className={`mt-2 font-mono text-lg tabular-nums ${time ? "text-white" : "text-white/55"}`}>
+                  {time ?? "–"}
                 </p>
-                <p className={`font-display font-bold text-base ${time ? "text-white" : "text-white/20"}`}>
-                  {time ?? "—"}
-                </p>
-                {isLive && (
-                  <span className="inline-flex items-center gap-1 mt-2 text-[9px] text-gold-400 uppercase tracking-widest">
-                    <span className="w-1 h-1 bg-gold-400 rounded-full live-dot" />
-                    {t.scheduleSection.live}
-                  </span>
+                {isToday && time && (
+                  <p className="mt-2 text-xs text-white/80">{t.schedulePage.today}</p>
                 )}
               </div>
             );
           })}
         </div>
+        <p className="mt-4 text-sm text-white/55">{t.scheduleSection.allTimesCet}</p>
 
-        <p className="text-xs text-white/25 mt-4">{t.scheduleSection.allTimesCet}</p>
+        <Link
+          href="/events"
+          className="card-press group mt-8 grid gap-4 rounded-2xl border border-stage-line bg-stage-raised p-4 hover:border-white/20 md:grid-cols-[minmax(0,1fr)_minmax(0,1.6fr)_auto] md:items-center md:gap-6 md:p-6"
+        >
+          <div>
+            <h3 className="font-display text-2xl font-medium text-white">{t.events.marathon.name}</h3>
+            <p className="mt-2 font-mono text-sm text-white/60">{t.events.marathon.dateRange}</p>
+          </div>
+          <p className="max-w-xl leading-relaxed text-white/70">{t.events.marathon.teaserDescription}</p>
+          <span className="link-arrow group-hover:text-white">{t.events.details}</span>
+        </Link>
       </div>
     </section>
   );

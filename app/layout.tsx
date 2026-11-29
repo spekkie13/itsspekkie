@@ -1,13 +1,14 @@
 import type { Metadata } from "next";
-import { Barlow, Barlow_Condensed } from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
 import { Navbar } from "@/components/ui/Navbar";
 import { Footer } from "@/components/ui/Footer";
 import { LocaleProvider } from "@/lib/locale-context";
 import { siteConfig } from "@/lib/config";
 
-const barlow = Barlow({ subsets: ["latin"], weight: ["400", "500", "600"], variable: "--font-barlow", display: "swap" });
-const barlowCondensed = Barlow_Condensed({ subsets: ["latin"], weight: ["600", "700", "800"], variable: "--font-barlow-condensed", display: "swap" });
+// Self-hosted variable fonts (Latin subset covers Dutch); dealt pairing, see DESIGN.md.
+const monaSans = localFont({ src: "./fonts/mona-sans-latin.woff2", weight: "200 900", variable: "--font-sans", display: "swap" });
+const geistMono = localFont({ src: "./fonts/geist-mono-latin.woff2", weight: "100 900", variable: "--font-mono", display: "swap" });
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
@@ -50,7 +51,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="nl" className={`${barlow.variable} ${barlowCondensed.variable}`}>
+    <html lang="nl" className={`${monaSans.variable} ${geistMono.variable}`}>
       <body>
         <script
           type="application/ld+json"

@@ -7,38 +7,55 @@
 }
 
 * { box-sizing: border-box; }
-html { scroll-behavior: smooth; }
+html { scroll-behavior: smooth; scroll-padding-top: 80px; } /* keeps focused/anchored elements clear of the fixed nav */
 
 body {
-    background-color: #071038;
+    background-color: #111113;
     color: #fff;
-    font-family: var(--font-barlow), sans-serif;
+    font-family: var(--font-sans), system-ui, sans-serif;
     -webkit-font-smoothing: antialiased;
 }
 
-::selection { background: rgba(245, 194, 0, 0.3); }
+::selection { background: #ffd400; color: #111113; }
+::-moz-selection { background: #ffd400; color: #111113; }
+html { color-scheme: dark; caret-color: #ffd400; }
+a { text-underline-offset: 0.2em; }
 
-::-webkit-scrollbar { width: 6px; }
-::-webkit-scrollbar-track { background: #040d24; }
-::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.12); border-radius: 3px; }
+/* Desktop pointers only: a styled scrollbar takes layout width, phones keep their overlay scrollbars. */
+@media (hover: hover) and (pointer: fine) {
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: #111113; }
+    ::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.12); border-radius: 3px; }
+}
 
 :focus-visible {
-    outline: 2px solid #f5c200;
+    outline: 2px solid #ffd400;
     outline-offset: 3px;
     border-radius: 6px;
 }
 
 @layer components {
-    /* Small label above a heading. Quiet on purpose: gold is reserved for actions and live state. */
-    .eyebrow {
-        @apply text-sm font-medium text-white/45;
+    /* One container for nav, every section and the footer: 1232px wide, 24px minimum margins (104px at 1440). */
+    .wrap {
+        width: min(100% - 48px, 1232px);
+        margin-inline: auto;
+    }
+    /* Home sections fill exactly one screen (or grow on small screens), content centred in it. */
+    .screen {
+        min-height: 100svh;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        padding-block: 96px;
     }
     .h-page {
-        @apply font-display font-extrabold uppercase text-white leading-[0.95] tracking-[-0.01em];
-        font-size: clamp(48px, 8vw, 80px);
+        @apply font-display font-medium text-white leading-[0.95] tracking-[-0.04em];
+        font-size: clamp(48px, 8vw, 88px);
+        text-wrap: balance;
     }
     .h-section {
-        @apply font-display font-extrabold uppercase text-white text-4xl md:text-5xl leading-none tracking-[-0.01em];
+        @apply font-display font-medium text-white text-4xl md:text-[56px] leading-[1.02] tracking-[-0.035em];
+        text-wrap: balance;
     }
 
     .btn {
@@ -47,7 +64,7 @@ body {
     }
     .btn:active:not(:disabled) { transform: scale(0.97); }
     .btn:disabled { @apply opacity-50 cursor-not-allowed; }
-    .btn-primary { @apply btn bg-gold-400 text-navy-900 hover:bg-gold-300; }
+    .btn-primary { @apply btn bg-brand text-stage hover:bg-brand-hover; }
     .btn-ghost   { @apply btn border border-white/15 text-white/80 hover:border-white/30 hover:text-white; }
 
     /* Text link with an arrow that nudges on hover. */
@@ -55,8 +72,15 @@ body {
         @apply inline-flex items-center gap-1 text-sm font-medium text-white/55 hover:text-white;
         transition: color 150ms ease;
     }
+    /* Drawn arrow at the icon set's 1.5 stroke, tinted by the link colour through the mask. */
     .link-arrow::after {
-        content: "→";
+        content: "";
+        flex-shrink: 0;
+        width: 14px;
+        height: 14px;
+        background-color: currentColor;
+        -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 8h10M9 4l4 4-4 4'/%3E%3C/svg%3E") center / contain no-repeat;
+        mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 8h10M9 4l4 4-4 4'/%3E%3C/svg%3E") center / contain no-repeat;
         transition: transform 200ms var(--ease-out);
     }
     @media (hover: hover) and (pointer: fine) {

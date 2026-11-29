@@ -54,107 +54,56 @@ export function SchedulePageContent() {
   const todayShort = new Date().toLocaleDateString("en-US", { weekday: "short" });
   const upcomingStreams = getUpcomingStreams();
 
+
   return (
-    <div className="pt-28 pb-20 px-6 min-h-screen">
-      <div className="max-w-6xl mx-auto">
-        <p className="eyebrow mb-3">
-          {t.schedulePage.eyebrow}
-        </p>
-        <h1 className="h-page mb-4">
-          {t.schedulePage.title}
-        </h1>
-        <Link href="/events" className="link-arrow mb-10">{t.events.allEvents}</Link>
+    <div className="wrap min-h-screen py-28">
+      <header className="mb-12 flex flex-wrap items-end justify-between gap-x-8 gap-y-4">
+        <h1 className="h-page">{t.schedulePage.title}</h1>
+        <Link href="/events" className="link-arrow min-h-11">{t.events.allEvents}</Link>
+      </header>
 
-        {/* Weekly overview */}
-        <div className="mb-16">
-          <p className="text-xs text-white/30 uppercase tracking-widest mb-4">
-            {t.schedulePage.weeklyLabel}
-          </p>
-          <div className="grid grid-cols-7 gap-2">
-            {siteConfig.schedule.map(({ day, time }) => {
-              const isTodayCell = day === todayShort;
-              return (
-                <div
-                  key={day}
-                  className={[
-                    "rounded-xl p-5 text-center border transition-colors",
-                    time
-                      ? isTodayCell
-                        ? "bg-gold-400/15 border-gold-400/40"
-                        : "bg-white/[0.04] border-white/[0.08]"
-                      : "bg-transparent border-white/[0.04] opacity-40",
-                  ].join(" ")}
+      <section aria-labelledby="weekly-schedule">
+        <h2 id="weekly-schedule" className="mb-4 text-xl font-medium">{t.schedulePage.weeklyLabel}</h2>
+        <ul className="grid grid-cols-2 gap-2 sm:grid-cols-4 lg:grid-cols-7">
+          {siteConfig.schedule.map(({ day, time }, index) => (
+            <li
+              key={day}
+              className={`rounded-xl border p-4 ${day === todayShort ? "border-white/40" : "border-stage-line"} ${time ? "bg-stage-raised" : "border-dashed"}`}
+            >
+              <div className="flex flex-wrap items-baseline justify-between gap-x-2 text-sm text-white/70">
+                <span>{t.days[index]}</span>
+                {day === todayShort && <span className="text-xs text-white/70">{t.schedulePage.today}</span>}
+              </div>
+              <p className="mt-2 font-mono text-lg tabular-nums">{time ?? "—"}</p>
+            </li>
+          ))}
+        </ul>
+        <p className="mt-3 text-sm text-white/60">{t.schedulePage.allTimesCet}</p>
+      </section>
+
+      <section className="mt-12" aria-labelledby="upcoming-streams">
+        <h2 id="upcoming-streams" className="mb-4 text-xl font-medium">{t.schedulePage.upcomingLabel}</h2>
+        <ul className="divide-y divide-stage-line border-y border-stage-line">
+          {upcomingStreams.map((stream) => (
+            <li key={stream.date.toISOString()} className="flex flex-wrap items-center justify-between gap-x-6 gap-y-3 py-4">
+              <div className="flex flex-wrap items-baseline gap-x-5 gap-y-1">
+                <span className="font-semibold">{formatDate(stream.date, locale)}</span>
+                <span className="font-mono tabular-nums text-white/70">{stream.time}</span>
+              </div>
+              {isToday(stream.date) && (
+                <a
+                  href={siteConfig.socials.twitch.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn-primary"
                 >
-                  <p className={`text-[10px] uppercase tracking-widest mb-3 font-semibold ${time ? (isTodayCell ? "text-gold-400" : "text-white/50") : "text-white/20"}`}>
-                    {day}
-                  </p>
-                  <p className={`font-display font-bold text-lg ${time ? "text-white" : "text-white/20"}`}>
-                    {time ?? "—"}
-                  </p>
-                  {isTodayCell && time && (
-                    <span className="inline-flex items-center gap-1 mt-2 text-[9px] text-gold-400 uppercase tracking-widest">
-                      <span className="w-1 h-1 bg-gold-400 rounded-full live-dot" />
-                      {t.schedulePage.today}
-                    </span>
-                  )}
-                </div>
-              );
-            })}
-          </div>
-          <p className="text-xs text-white/20 mt-3">{t.schedulePage.allTimesCet}</p>
-        </div>
-
-        {/* Upcoming streams */}
-        <div>
-          <p className="text-xs text-white/30 uppercase tracking-widest mb-4">
-            {t.schedulePage.upcomingLabel}
-          </p>
-          <div className="flex flex-col gap-3">
-            {upcomingStreams.map((stream) => {
-              const streamIsToday = isToday(stream.date);
-              return (
-                <div
-                  key={stream.date.toISOString()}
-                  className={[
-                    "flex flex-col md:flex-row md:items-center gap-4 p-5 rounded-xl border",
-                    streamIsToday
-                      ? "bg-gold-400/10 border-gold-400/30"
-                      : "bg-white/[0.03] border-white/[0.06]",
-                  ].join(" ")}
-                >
-                  {/* Time */}
-                  <div className="min-w-[100px]">
-                    <p className={`font-display font-extrabold text-3xl leading-none ${streamIsToday ? "text-gold-400" : "text-white"}`}>
-                      {stream.time}
-                    </p>
-                    <p className="text-xs text-white/30 mt-1">CET</p>
-                  </div>
-
-                  {/* Date */}
-                  <div className="flex-1 md:border-l md:border-white/[0.06] md:pl-6">
-                    <p className="text-white font-medium text-base">
-                      {formatDate(stream.date, locale)}
-                    </p>
-                  </div>
-
-                  {/* CTA */}
-                  {streamIsToday && (
-                    <a
-                      href={siteConfig.socials.twitch.url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="btn-primary whitespace-nowrap"
-                    >
-                      <span className="w-1.5 h-1.5 bg-navy-900 rounded-full live-dot" />
-                      {t.schedulePage.watchLive}
-                    </a>
-                  )}
-                </div>
-              );
-            })}
-          </div>
-        </div>
-      </div>
+                  {t.schedulePage.watchLive}
+                </a>
+              )}
+            </li>
+          ))}
+        </ul>
+      </section>
     </div>
   );
 }

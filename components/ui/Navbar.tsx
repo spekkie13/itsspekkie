@@ -19,11 +19,11 @@ export function Navbar() {
     ];
 
     return (
-        <header className="fixed top-0 left-0 right-0 z-50 bg-navy-900/90 backdrop-blur-sm border-b border-white/5">
-            <nav className="max-w-6xl mx-auto px-6 h-14 flex items-center justify-between">
+        <header className="nav fixed top-0 left-0 right-0 z-50 bg-stage/90 backdrop-blur-sm border-b border-white/5">
+            <nav className="wrap h-14 flex items-center justify-between">
                 {/* Logo */}
-                <Link href="/" className="font-display font-extrabold text-xl uppercase tracking-wide text-white">
-                    its<span className="text-gold-400">spekkie</span>
+                <Link href="/" className="font-display font-medium text-xl text-white">
+                    <span className="text-white/50">its</span>spekkie
                 </Link>
 
                 {/* Desktop links */}
@@ -41,7 +41,7 @@ export function Navbar() {
                     {/* Language toggle */}
                     <button
                         onClick={() => setLocale(locale === "en" ? "nl" : "en")}
-                        className="text-sm font-medium text-white/35 hover:text-white transition-colors"
+                        className="text-sm font-medium text-white/55 hover:text-white transition-colors"
                         aria-label="Switch language"
                     >
                         {locale === "en" ? "NL" : "EN"}
@@ -53,7 +53,7 @@ export function Navbar() {
                 {/* Mobile hamburger */}
                 <button
                     onClick={() => setOpen(!open)}
-                    className="md:hidden -mr-2 p-2 text-white/60 hover:text-white"
+                    className="md:hidden grid h-11 w-11 place-items-center text-white/70 hover:text-white"
                     aria-label="Toggle menu"
                     aria-expanded={open}
                 >
@@ -69,24 +69,24 @@ export function Navbar() {
 
             {/* Mobile menu */}
             {open && (
-                <div className="menu-enter md:hidden bg-navy-900 border-t border-white/5 px-6 py-4 flex flex-col gap-1">
+                <div className="menu-enter md:hidden bg-stage border-t border-white/5 py-4"><div className="wrap flex flex-col">
                     {links.map((l) => (
                         <Link
                             key={l.label}
                             href={l.href}
                             onClick={() => setOpen(false)}
-                            className="py-2 text-base font-medium text-white/70 hover:text-white transition-colors"
+                            className="flex min-h-11 items-center text-base font-medium text-white/70 hover:text-white transition-colors"
                         >
                             {l.label}
                         </Link>
                     ))}
                     <button
                         onClick={() => setLocale(locale === "en" ? "nl" : "en")}
-                        className="py-2 text-left text-base font-medium text-white/40 hover:text-white transition-colors"
+                        className="flex min-h-11 items-center text-left text-base font-medium text-white/60 hover:text-white transition-colors"
                     >
                         {locale === "en" ? "NL" : "EN"}
                     </button>
-                </div>
+                </div></div>
             )}
         </header>
     );

@@ -14,9 +14,6 @@ export function AboutContent() {
   return (
     <div className="pt-28 pb-20 px-6 min-h-screen">
       <div className="max-w-3xl mx-auto">
-        <p className="eyebrow mb-3">
-          {t.about.eyebrow}
-        </p>
         <h1 className="h-page mb-10">
           Spekkie
         </h1>

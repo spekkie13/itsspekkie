@@ -1,9 +1,11 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { Fragment } from "react";
 import { siteConfig } from "@/lib/config";
 import { useLocale } from "@/lib/locale-context";
+import { TwitchPlayer } from "@/components/ui/TwitchPlayer";
 
 const roles = [
   { role: "stream", href: "/schedule" },
@@ -13,38 +15,80 @@ const roles = [
 
 export function Hero() {
   const { t } = useLocale();
+  const streamDays = siteConfig.schedule
+    .map((s, i) => (s.time ? t.days[i] : null))
+    .filter(Boolean)
+    .join(" · ");
+  const streamTime = siteConfig.schedule.find((s) => s.time)?.time;
+
+  const facts = [
+    { value: siteConfig.stats.twitchFollowers, label: t.stats.twitch },
+    { value: siteConfig.stats.youtubeSubs, label: t.stats.youtube },
+    { value: siteConfig.stats.yearsCreating, label: t.stats.years },
+  ];
 
   return (
-    <section className="min-h-[90svh] flex flex-col justify-center pt-14">
-      <div className="reveal max-w-6xl w-full mx-auto px-6 py-24">
-        <p className="flex flex-wrap items-center gap-x-2 text-sm font-medium text-white/45 mb-6">
-          {roles.map(({ role, href }, i) => (
-            <Fragment key={role}>
-              {i > 0 && <span aria-hidden="true">·</span>}
-              <Link href={href} className="hover:text-white transition-colors">
-                {t.about.roles[role].title}
-              </Link>
-            </Fragment>
-          ))}
-          <span aria-hidden="true">·</span>
-          <span>{siteConfig.location}</span>
-        </p>
+    <section className="pb-12 pt-24 md:pb-16 md:pt-28">
+      {/* Phones read intro, player, stats. On desktop the player shares the intro row. */}
+      <div className="wrap grid grid-cols-[minmax(0,1fr)] gap-6 lg:grid-cols-12">
+        <div className="reveal relative min-w-0 rounded-2xl bg-brand p-5 [&_:focus-visible]:outline-stage text-stage sm:p-8 lg:col-span-6 lg:row-start-1">
+          <Image
+            src="/brand/spekkie-badge.png"
+            alt=""
+            width={112}
+            height={112}
+            priority
+            className="mb-1 ml-auto h-16 w-16 sm:h-28 sm:w-28"
+          />
+          <h1 className="font-display font-semibold leading-[0.92] tracking-[-0.04em]">
+            <span className="block text-2xl sm:text-4xl">{t.hero.greeting}</span>
+            <span className="block text-[clamp(2.75rem,10vw,6rem)] sm:text-[clamp(4.5rem,7vw,6rem)]">
+              {siteConfig.displayName}
+            </span>
+          </h1>
 
-        <h1 className="font-display font-extrabold uppercase text-white leading-[0.85] tracking-[-0.02em] text-[clamp(80px,16vw,184px)] mb-8">
-          Spekkie
-        </h1>
+          <p className="mt-3 flex flex-wrap items-center gap-x-2 text-base font-semibold sm:gap-x-3 sm:text-lg">
+            {roles.map(({ role, href }, i) => (
+              <Fragment key={role}>
+                {i > 0 && <span aria-hidden="true" className="text-stage/65">·</span>}
+                <Link href={href} className="inline-flex min-h-11 items-center hover:underline">
+                  {t.about.roles[role].title}
+                </Link>
+              </Fragment>
+            ))}
+          </p>
 
-        <p className="max-w-lg text-lg text-white/60 leading-relaxed mb-10">
-          {t.hero.tagline}
-        </p>
+          <p className="mt-2 max-w-[38ch] leading-relaxed text-stage/90">{t.hero.tagline}</p>
 
-        <div className="flex flex-wrap gap-3">
-          <a href={siteConfig.socials.twitch.url} target="_blank" rel="noopener noreferrer" className="btn-primary">
-            {t.hero.watchLive}
-          </a>
-          <Link href="/about" className="btn-ghost">
-            {t.hero.aboutMe}
-          </Link>
+          <div className="mt-6 flex flex-wrap gap-3">
+            <a href={siteConfig.socials.twitch.url} target="_blank" rel="noopener noreferrer" className="btn bg-stage text-white hover:bg-stage-raised">
+              {t.hero.watchLive}
+            </a>
+            <Link href="/about" className="btn border border-stage/40 text-stage hover:border-stage">
+              {t.hero.aboutMe}
+            </Link>
+          </div>
+        </div>
+
+        <div className="relative min-w-0 lg:col-span-6 lg:col-start-7 lg:row-start-1">
+          <TwitchPlayer />
+        </div>
+
+        <div className="min-w-0 lg:col-span-6 lg:row-start-2">
+          <dl className="grid grid-cols-3 gap-x-3 gap-y-5 sm:gap-x-8 border-t border-stage-line pt-6">
+            <div className="col-span-3">
+              <dt className="text-sm text-white/55">{t.hero.liveOn}</dt>
+              <dd className="mt-1 font-mono text-[15px] text-white whitespace-nowrap">
+                {streamDays} {streamTime}
+              </dd>
+            </div>
+            {facts.map((f) => (
+              <div key={f.label}>
+                <dt className="text-sm text-white/55">{f.label}</dt>
+                <dd className="mt-1 font-mono text-[15px] text-white tabular-nums">{f.value}</dd>
+              </div>
+            ))}
+          </dl>
         </div>
       </div>
     </section>

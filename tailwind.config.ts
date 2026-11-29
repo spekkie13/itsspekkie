@@ -10,21 +10,21 @@ const config: Config = {
     theme: {
         extend: {
             colors: {
-                navy: {
-                    950: "#040d24",
-                    900: "#071038",
-                    800: "#0d1a52",
-                    700: "#132070",
+                // The Lit Stage: neutral near-blacks, one stream yellow. See DESIGN.md.
+                stage: {
+                    DEFAULT: "#111113",
+                    raised: "#18181b",
+                    line: "#27272b",
                 },
-                gold: {
-                    300: "#fde06a",
-                    400: "#f5c200",
-                    500: "#d4a800",
+                brand: {
+                    DEFAULT: "#ffd400",
+                    hover: "#ffe14d",
                 },
             },
             fontFamily: {
-                display: ["var(--font-barlow-condensed)", "sans-serif"],
-                body: ["var(--font-barlow)", "sans-serif"],
+                display: ["var(--font-sans)", "system-ui", "sans-serif"],
+                body: ["var(--font-sans)", "system-ui", "sans-serif"],
+                mono: ["var(--font-mono)", "ui-monospace", "monospace"],
             },
         },
     },
