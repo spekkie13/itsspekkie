@@ -21,7 +21,7 @@ export function MusicContent() {
 
         {spotify ? (
           <>
-            <section aria-labelledby="featured-track" className="mb-12 grid overflow-hidden rounded-2xl bg-[#f2eee4] text-stage sm:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]">
+            <section aria-labelledby="featured-track" className="mb-12 grid overflow-hidden rounded-2xl bg-[#24211c] text-white sm:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]">
               <Image
                 src="/music/starlight.jpg"
                 alt=""
@@ -32,8 +32,8 @@ export function MusicContent() {
               />
               <div className="flex flex-col items-start justify-center p-6 sm:p-10">
                 <h2 id="featured-track" className="text-4xl font-semibold tracking-tight sm:text-6xl">Starlight</h2>
-                <p className="mt-2 text-lg text-stage/75">Spektr</p>
-                <a href={featuredTrack} target="_blank" rel="noopener noreferrer" className="btn mt-6 bg-stage text-white hover:bg-stage-raised focus-visible:!outline-stage">
+                <p className="mt-2 text-lg text-white/75">Spektr</p>
+                <a href={featuredTrack} target="_blank" rel="noopener noreferrer" className="btn-primary mt-6">
                   {t.music.listen}
                 </a>
               </div>

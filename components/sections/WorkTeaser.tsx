@@ -11,11 +11,11 @@ export function WorkTeaser() {
   const { t } = useLocale();
 
   return (
-    <section className="border-y border-stage-line bg-[#f2eee4] py-14 text-stage md:py-20 [&_:focus-visible]:outline-stage">
+    <section className="border-y border-stage-line bg-[#24211c] py-14 text-white md:py-20">
       <div className="wrap">
         <div className="mb-8 flex flex-wrap items-end justify-between gap-x-6 gap-y-2">
-          <h2 className="h-section !text-stage">{t.work.title}</h2>
-          <Link href="/code" className="link-arrow min-h-11 !text-stage hover:underline">
+          <h2 className="h-section">{t.work.title}</h2>
+          <Link href="/code" className="link-arrow min-h-11 hover:underline">
             {t.work.allProjects}
           </Link>
         </div>
@@ -23,7 +23,7 @@ export function WorkTeaser() {
         {overlay && (
           <Link
             href="/code#overlay"
-            className="card-press group grid overflow-hidden rounded-2xl border border-stage/25 bg-stage text-white md:grid-cols-[minmax(0,3fr)_minmax(0,2fr)] focus-visible:!outline-stage"
+            className="card-press group grid overflow-hidden rounded-2xl border border-white/15 bg-stage text-white md:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]"
           >
             <Image
               src="/projects/stream-overlay.jpg"
@@ -42,12 +42,12 @@ export function WorkTeaser() {
           </Link>
         )}
 
-        <div className="mt-8 flex flex-wrap items-center justify-between gap-x-8 gap-y-3 border-t border-stage/20 pt-5">
+        <div className="mt-8 flex flex-wrap items-center justify-between gap-x-8 gap-y-3 border-t border-white/15 pt-5">
           <div>
             <h3 className="text-xl font-semibold">{t.music.title}</h3>
-            <p className="mt-1 text-stage/75">{siteConfig.spotify ? "Spotify" : t.work.musicLabel}</p>
+            <p className="mt-1 text-white/75">{siteConfig.spotify ? "Spotify" : t.work.musicLabel}</p>
           </div>
-          <Link href="/music" className="link-arrow min-h-11 !text-stage hover:underline">
+          <Link href="/music" className="link-arrow min-h-11 hover:underline">
             {t.work.toMusic}
           </Link>
         </div>
