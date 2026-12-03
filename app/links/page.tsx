@@ -1,3 +1,4 @@
+import type { JSX } from "react";
 import type { Metadata } from "next";
 import { siteConfig } from "@/lib/config";
 import { TwitchIcon, YouTubeIcon, TikTokIcon, InstagramIcon, DiscordIcon, GitHubIcon, SpotifyIcon } from "@/components/ui/PlatformIcons";

@@ -1,10 +1,12 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useState } from "react";
+import { useEffect, useState, useSyncExternalStore } from "react";
 import { siteConfig } from "@/lib/config";
 import { useLocale } from "@/lib/locale-context";
 import { nextStream } from "@/lib/next-stream";
+
+const noSubscribe = () => () => {};
 
 // Live: the real Twitch player. Offline: a designed state instead of Twitch's black screen,
 // which also skips loading the heavy iframe for most visits.
@@ -13,10 +15,10 @@ export function TwitchPlayer() {
   type Vod = { url: string; title: string; thumbnail: string };
   const [state, setState] = useState<{ host: string; live: boolean; vod: Vod | null } | null>(null);
   // Client clock only, so server and client render the same first frame.
-  const [next, setNext] = useState<ReturnType<typeof nextStream>>(null);
+  const isClient = useSyncExternalStore(noSubscribe, () => true, () => false);
+  const next = isClient ? nextStream(siteConfig.schedule) : null;
 
   useEffect(() => {
-    setNext(nextStream(siteConfig.schedule));
     let cancelled = false;
     fetch("/api/twitch-status")
       .then((r) => r.json())

@@ -2,7 +2,6 @@
 
 import Link from "next/link";
 import { useState } from "react";
-import { siteConfig } from "@/lib/config";
 import { useLocale } from "@/lib/locale-context";
 import { LiveButton } from "@/components/ui/LiveButton";
 

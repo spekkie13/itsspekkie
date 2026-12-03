@@ -51,7 +51,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="nl" className={`${monaSans.variable} ${geistMono.variable}`}>
+    <html lang="nl" className={`${monaSans.variable} ${geistMono.variable}`} suppressHydrationWarning>
       <body>
         <script
           type="application/ld+json"
