@@ -2,38 +2,10 @@
 
 import { useState, useEffect } from "react";
 import { siteConfig } from "@/lib/config";
-
-const marathonDetails = [
-    "Timer starts at 7 hours — a nod to 7 years of streaming",
-    "Community keeps it alive: subs, bits & donations add time",
-    "Channel Point Redemptions: challenge me as attacker or defender",
-    "2v2 Legend mode tournament integrated mid-marathon",
-    "On-the-fly challenges for non-TH18 players throughout",
-    "~7 hours of streaming per day across 2 weeks",
-];
-
-const timerTable = [
-    { action: "1 Sub (Tier 1)",  time: "+7 min" },
-    { action: "1 Sub (Tier 2)",  time: "+14 min" },
-    { action: "1 Sub (Tier 3)",  time: "+21 min" },
-    { action: "5 Gift Subs",     time: "+42 min" },
-    { action: "10 Gift Subs",    time: "+84 min" },
-    { action: "20 Gift Subs",    time: "+175 min" },
-    { action: "50 Gift Subs",    time: "+420 min" },
-    { action: "100 Bits",        time: "+77 sec" },
-    { action: "500 Bits",        time: "+7 min" },
-    { action: "1,000 Bits",      time: "+13 min" },
-    { action: "2,500 Bits",      time: "+49 min" },
-    { action: "5,000 Bits",      time: "+77 min" },
-    { action: "10,000 Bits",     time: "+140 min" },
-    { action: "€5 Donation",     time: "+7 min" },
-    { action: "€10 Donation",    time: "+14 min" },
-    { action: "€20 Donation",    time: "+28 min" },
-    { action: "€50 Donation",    time: "+77 min" },
-    { action: "€100 Donation",   time: "+140 min" },
-];
+import { useLocale } from "@/lib/locale-context";
 
 const { open: SIGNUP_OPEN, eventId: EVENT_ID } = siteConfig.signups;
+const { twitch, discord } = siteConfig.socials;
 
 interface FormState {
     twitch: string;
@@ -45,6 +17,7 @@ interface FormState {
 }
 
 export function EventsContent() {
+    const { t } = useLocale();
     const [submitted, setSubmitted] = useState(false);
     const [loading, setLoading] = useState(false);
     const [error, setError] = useState<string | null>(null);
@@ -61,6 +34,7 @@ export function EventsContent() {
 
     // Fetch current signup count on load
     useEffect(() => {
+        if (!SIGNUP_OPEN) return;
         fetch(`/api/signup?eventId=${EVENT_ID}`)
             .then((res) => res.json())
             .then((data) => setSignupCount(data.total ?? 0))
@@ -119,89 +93,40 @@ export function EventsContent() {
 
                 {/* Header */}
                 <h1 className="h-page mb-12">
-                    Events
+                    {t.events.title}
                 </h1>
 
-                {/* Marathon */}
-                <div className="mb-16">
-                    <div className="mb-2 flex flex-wrap items-baseline gap-x-6 gap-y-2">
-                        <h2 className="h-section">
-                            7-Year Marathon
-                        </h2>
-                        <span className="font-mono text-sm text-white/70">
-              Jun 28 – Jul 12, 2026
-            </span>
+                {!SIGNUP_OPEN ? (
+                    // Nothing planned: say so, and point to where the next event gets announced.
+                    <div className="rounded-2xl border border-stage-line bg-stage-raised p-5 sm:p-8">
+                        <h2 className="font-display text-2xl font-medium text-white">{t.events.none.title}</h2>
+                        <p className="mt-2 max-w-[60ch] leading-relaxed text-white/70">{t.events.none.body}</p>
+                        <div className="mt-4 flex flex-wrap gap-x-6">
+                            <a href={twitch.url} target="_blank" rel="noopener noreferrer" className="link-arrow min-h-11">
+                                Twitch
+                            </a>
+                            <a href={discord.url} target="_blank" rel="noopener noreferrer" className="link-arrow min-h-11">
+                                Discord
+                            </a>
+                        </div>
                     </div>
-                    <p className="text-white/60 text-sm mb-6">Announced May 18th · Marathon starts June 28th</p>
-
-                    <p className="mb-6 max-w-[70ch] leading-relaxed text-white/80">
-                        A 2-week community-powered marathon stream. The timer starts at 7 hours as a nod to
-                        7 years of streaming. It ticks down in real time — the only way to keep it alive is
-                        for the community to support through subs, bits, donations and in-game challenges.
-                        If the timer hits zero, the stream ends.
-                    </p>
-
-                    <ul className="space-y-2 mb-10">
-                        {marathonDetails.map((d) => (
-                            <li key={d} className="flex items-start gap-3 text-sm text-white/70">
-                                <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-white/50" />
-                                {d}
-                            </li>
-                        ))}
-                    </ul>
-
-                    {/* Timer table */}
-                    <h3 className="font-display font-semibold text-xl text-white mb-4">
-                        How to add time
-                    </h3>
-                    <p className="text-white/70 text-sm mb-5">
-                        Same rates apply on the announcement stream (May 18th) and during the full marathon.
-                    </p>
-                    <div className="mb-12 overflow-x-auto rounded-xl border border-stage-line">
-                        <table className="w-full text-sm border-collapse">
-                            <thead>
-                            <tr className="bg-stage-raised">
-                                <th scope="col" className="text-left px-4 py-3 font-medium text-white">Action</th>
-                                <th scope="col" className="text-left px-4 py-3 font-medium text-white">Time Added</th>
-                            </tr>
-                            </thead>
-                            <tbody>
-                            {timerTable.map(({ action, time }) => (
-                                <tr key={action}
-                                    className="border-t border-stage-line">
-                                    <td className="px-4 py-2 text-white/70">{action}</td>
-                                    <td className="px-4 py-2 font-mono tabular-nums text-white">{time}</td>
-                                </tr>
-                            ))}
-                            </tbody>
-                        </table>
-                    </div>
-
-                    {/* 2v2 Signup */}
+                ) : (
+                    // Tournament signup, shown while siteConfig.signups.open is true
                     <div id="signup" className="rounded-2xl border border-stage-line bg-stage-raised p-5 sm:p-8">
-                        <h3 className="font-display font-medium text-3xl text-white mb-1">
-                            2v2 tournament signup
-                        </h3>
-                        <p className="text-white/70 text-sm mb-2">
-                            Legend mode · Part of the marathon stream
-                        </p>
+                        <h2 className="font-display font-medium text-3xl text-white mb-2">
+                            Tournament signup
+                        </h2>
 
-                        {SIGNUP_OPEN && signupCount !== null && (
+                        {signupCount !== null && (
                             <p className="mb-6 text-sm font-medium text-white/70">
                                 {signupCount} {signupCount === 1 ? "player" : "players"} signed up so far
                             </p>
                         )}
 
-                        {!SIGNUP_OPEN ? (
-                            <div className="bg-white/[0.03] border border-white/10 rounded-lg px-6 py-4 inline-block">
-                                <p className="font-display font-semibold text-xl text-white/70">
-                                    Signups not open yet — check back soon
-                                </p>
-                            </div>
-                        ) : submitted ? (
+                        {submitted ? (
                             <div role="status" className="bg-stage border border-white/30 rounded-lg px-6 py-4 inline-block">
                                 <p className="font-display font-medium text-xl text-white">
-                                    ✓ You&apos;re signed up! See you on June 28th.
+                                    ✓ You&apos;re signed up! See you at the tournament.
                                 </p>
                             </div>
                         ) : (
@@ -308,9 +233,7 @@ export function EventsContent() {
                                         className="mt-1 w-4 h-4 accent-white cursor-pointer shrink-0"
                                     />
                                     <span className="text-sm text-white/70 leading-relaxed">
-                    I confirm I will be available during the{" "}
-                                        <strong className="text-white">marathon stream (June 28th – July 12th)</strong>{" "}
-                                        for the 2v2 tournament.
+                    I confirm I will be available for the tournament.
                   </span>
                                 </label>
 
@@ -328,7 +251,7 @@ export function EventsContent() {
                             </form>
                         )}
                     </div>
-                </div>
+                )}
 
             </div>
         </div>

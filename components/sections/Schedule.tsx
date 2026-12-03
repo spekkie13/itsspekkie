@@ -4,7 +4,7 @@ import Link from "next/link";
 import { siteConfig } from "@/lib/config";
 import { useLocale } from "@/lib/locale-context";
 
-// Home "Stream" screen: the weekly schedule plus the next community event.
+// Home "Stream" screen: the weekly schedule.
 export function Schedule() {
   const { t } = useLocale();
   const today = new Date().toLocaleDateString("en-US", { weekday: "short" });
@@ -44,18 +44,6 @@ export function Schedule() {
           })}
         </div>
         <p className="mt-4 text-sm text-white/55">{t.scheduleSection.allTimesCet}</p>
-
-        <Link
-          href="/events"
-          className="card-press group mt-8 grid gap-4 rounded-2xl border border-stage-line bg-stage-raised p-4 hover:border-white/20 md:grid-cols-[minmax(0,1fr)_minmax(0,1.6fr)_auto] md:items-center md:gap-6 md:p-6"
-        >
-          <div>
-            <h3 className="font-display text-2xl font-medium text-white">{t.events.marathon.name}</h3>
-            <p className="mt-2 font-mono text-sm text-white/60">{t.events.marathon.dateRange}</p>
-          </div>
-          <p className="max-w-xl leading-relaxed text-white/70">{t.events.marathon.teaserDescription}</p>
-          <span className="link-arrow group-hover:text-white">{t.events.details}</span>
-        </Link>
       </div>
     </section>
   );

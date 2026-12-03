@@ -3,7 +3,7 @@ import { EventsContent } from "@/components/sections/EventsContent";
 
 export const metadata: Metadata = {
     title: "Events — itsspekkie",
-    description: "Community tournaments, the 7-Year Marathon stream and more events from itsSpekkie.",
+    description: "Community tournaments and other events from itsSpekkie.",
 };
 
 export default function EventsPage() {

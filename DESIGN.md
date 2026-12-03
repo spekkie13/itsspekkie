@@ -161,7 +161,7 @@ One container for everything: the nav, every section and the footer share a sing
 Each home section is one screen tall (100svh minimum, growing on small screens), with 96px of block padding and its content centred vertically. Sections are separated by a hairline top border, not by colour bands. The home sequence is four screens:
 
 1. **Hero:** copy in 5 columns on the left (name, the three roles as links, tagline, Watch live and About me, then a hairline and the "Live" schedule line plus three stats), the stream frame in 7 columns on the right, vertically centred against both. Phones read intro, player, stats.
-2. **Stream:** headline with a quiet arrow link at the right, the week as seven cells (phones show only the three stream days, three across), then the next event as a wide three-part card.
+2. **Stream:** headline with a quiet arrow link at the right, the week as seven cells (phones show only the three stream days, three across).
 3. **Work:** projects as a ruled list in 7 columns, the Music card in 5.
 4. **Contact:** mascot wave, headline, lead and the mail button with the address as copyable mono text in 6 columns; the platform list ruled in the other 6, aligned to the bottom.
 
