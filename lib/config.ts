@@ -48,7 +48,7 @@ export const siteConfig = {
 
     // Your Clash of Clans clan, e.g. "#2PQ8YRJL0". The stream page shows it live (level, war record,
     // current war) once this is set and COC_API_TOKEN is in the environment; see lib/get-clan.ts.
-    clan: { tag: null as string | null },
+    clan: { tag: "#98CP8V0G" as string | null },
 
     // Milestones for the /about timeline, oldest first. Dates are "YYYY" or "YYYY-MM"; the text lives
     // in translations (t.timeline.items[id]). Role picks the label: stream, code or music.
