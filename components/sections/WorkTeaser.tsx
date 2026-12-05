@@ -23,7 +23,7 @@ export function WorkTeaser() {
         {overlay && (
           <Link
             href="/code#overlay"
-            className="card-press group grid overflow-hidden rounded-2xl border border-white/15 bg-stage text-white md:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]"
+            className="spotlight scroll-reveal card-press group grid overflow-hidden rounded-2xl border border-white/15 bg-stage text-white md:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]"
           >
             <Image
               src="/projects/stream-overlay.jpg"
@@ -42,7 +42,7 @@ export function WorkTeaser() {
           </Link>
         )}
 
-        <div className="mt-8 flex flex-wrap items-center justify-between gap-x-8 gap-y-3 border-t border-white/15 pt-5">
+        <div className="scroll-reveal mt-8 flex flex-wrap items-center justify-between gap-x-8 gap-y-3 border-t border-white/15 pt-5">
           <div>
             <h3 className="text-xl font-semibold">{t.music.title}</h3>
             <p className="mt-1 text-white/75">{siteConfig.spotify ? "Spotify" : t.work.musicLabel}</p>

@@ -34,6 +34,8 @@ export const siteConfig = {
         yearsCreating: "7+",
     },
 
+    // Fallback only. The live schedule is the one on Twitch (edit it in the Creator Dashboard), re-read
+    // every 10 minutes; this is used when Twitch has no schedule or can't be reached. Mon..Sun, Dutch time.
     schedule: [
         { day: "Mon", time: null },
         { day: "Tue", time: "20:00" },
@@ -43,6 +45,22 @@ export const siteConfig = {
         { day: "Sat", time: null },
         { day: "Sun", time: "20:00" },
     ],
+
+    // Your Clash of Clans clan, e.g. "#2PQ8YRJL0". The stream page shows it live (level, war record,
+    // current war) once this is set and COC_API_TOKEN is in the environment; see lib/get-clan.ts.
+    clan: { tag: null as string | null },
+
+    // Milestones for the /about timeline, oldest first. Dates are "YYYY" or "YYYY-MM"; the text lives
+    // in translations (t.timeline.items[id]). Role picks the label: stream, code or music.
+    timeline: [
+        { id: "firstStream",  date: "2019",    role: "stream" },
+        { id: "betterbudget", date: "2024-09", role: "code" },
+        { id: "neuroflow",    date: "2025-11", role: "code" },
+        { id: "starlight",    date: "2026-04", role: "music" },
+        { id: "site",         date: "2026-05", role: "code" },
+        { id: "overlay",      date: "2026-06", role: "code" },
+        { id: "marathon",     date: "2026-06", role: "stream" },
+    ] as const,
 
     // Shared by the events page and /api/signup, so closing here also stops the API accepting sign-ups.
     signups: { eventId: "marathon_2v2", open: false },

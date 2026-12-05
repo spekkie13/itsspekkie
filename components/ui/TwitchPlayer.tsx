@@ -1,22 +1,21 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useState, useSyncExternalStore } from "react";
+import { useEffect, useState } from "react";
 import { siteConfig } from "@/lib/config";
 import { useLocale } from "@/lib/locale-context";
-import { nextStream } from "@/lib/next-stream";
-
-const noSubscribe = () => () => {};
+import { formatDate, nextStream, type Stream } from "@/lib/schedule";
+import { useClientNow } from "@/lib/use-client-now";
 
 // Live: the real Twitch player. Offline: a designed state instead of Twitch's black screen,
 // which also skips loading the heavy iframe for most visits.
-export function TwitchPlayer() {
-  const { t } = useLocale();
+export function TwitchPlayer({ upcoming }: { upcoming: Stream[] }) {
+  const { locale, t } = useLocale();
   type Vod = { url: string; title: string; thumbnail: string };
   const [state, setState] = useState<{ host: string; live: boolean; vod: Vod | null } | null>(null);
   // Client clock only, so server and client render the same first frame.
-  const isClient = useSyncExternalStore(noSubscribe, () => true, () => false);
-  const next = isClient ? nextStream(siteConfig.schedule) : null;
+  const now = useClientNow();
+  const next = now ? nextStream(upcoming, now) : null;
 
   useEffect(() => {
     let cancelled = false;
@@ -30,12 +29,21 @@ export function TwitchPlayer() {
   }, []);
 
   const { handle, url } = siteConfig.socials.twitch;
-  const when = next
-    ? `${next.daysAhead === 0 ? t.hero.tonight : next.daysAhead === 1 ? t.hero.tomorrow : t.days[next.index]} ${next.time}`
-    : null;
+  // A week or more away (after a break), a weekday alone would be ambiguous, so show the date.
+  const day = (n: NonNullable<typeof next>) =>
+    n.daysAhead === 0 ? t.hero.tonight
+    : n.daysAhead === 1 ? t.hero.tomorrow
+    : n.daysAhead < 7 ? t.days[n.index]
+    : formatDate(n.start, locale, { day: "numeric", month: "short" });
+  const when = next ? `${day(next)} ${next.time}` : null;
 
   return (
-    // Phones with a VOD drop the fixed ratio: the frame stays 16:9 and the plate becomes the card's footer.
+    <>
+    {/* While live, a slow yellow halo behind the frame: the glow itself says "on air". The parent isolates it. */}
+    {state?.live && (
+      <div aria-hidden="true" className="live-glow pointer-events-none absolute -inset-3 -z-10 rounded-[28px] bg-brand/25 blur-2xl sm:-inset-5 sm:blur-3xl" />
+    )}
+    {/* Phones with a VOD drop the fixed ratio: the frame stays 16:9 and the plate becomes the card's footer. */}
     <div className={`relative w-full overflow-hidden rounded-2xl border border-stage-line bg-stage-raised lg:absolute lg:inset-0 lg:aspect-auto ${!state?.live && state?.vod ? "sm:aspect-video" : "aspect-video"}`}>
       {state?.live && (
         <iframe
@@ -88,5 +96,6 @@ export function TwitchPlayer() {
         </div>
       )}
     </div>
+    </>
   );
 }

@@ -85,7 +85,7 @@ export default function LinksPage() {
             href={href}
             target="_blank"
             rel="noopener noreferrer"
-            className="card-press group flex items-center gap-4 w-full px-5 py-4 rounded-xl border border-white/[0.08] bg-white/[0.03] hover:bg-white/[0.06] hover:border-white/[0.16] text-[15px] font-medium"
+            className="spotlight card-press group flex items-center gap-4 w-full px-5 py-4 rounded-xl border border-white/[0.08] bg-white/[0.03] hover:bg-white/[0.06] hover:border-white/[0.16] text-[15px] font-medium"
           >
             <span className={colorClass}><Icon /></span>
             <span className="text-white">{label}</span>

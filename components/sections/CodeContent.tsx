@@ -18,9 +18,9 @@ export function CodeContent() {
             <article
               key={p.id}
               id={p.id}
-              className={p.id === "overlay"
+              className={`spotlight scroll-reveal ${p.id === "overlay"
                 ? "grid overflow-hidden rounded-2xl bg-[#24211c] text-white md:col-span-full md:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]"
-                : "flex flex-col rounded-xl border border-stage-line bg-stage-raised"}
+                : "flex flex-col rounded-xl border border-stage-line bg-stage-raised"}`}
             >
               {p.id === "overlay" && (
                 <Image

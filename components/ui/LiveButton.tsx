@@ -43,7 +43,7 @@ export function LiveButton() {
         >
             <span
                 className={`w-1.5 h-1.5 rounded-full ${
-                    isLive ? "bg-brand live-dot" : "bg-white/30"
+                    isLive ? "glow-dot live-dot" : "bg-white/30"
                 }`}
             />
             {isLive ? t.nav.live : t.nav.offline}

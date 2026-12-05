@@ -4,6 +4,7 @@ import Image from "next/image";
 import { siteConfig } from "@/lib/config";
 import { useLocale } from "@/lib/locale-context";
 import { DiscordIcon, GitHubIcon, TwitchIcon, XIcon, YouTubeIcon } from "@/components/ui/PlatformIcons";
+import { CopyButton } from "@/components/ui/CopyButton";
 
 const platforms = [
   { name: "Twitch", Icon: TwitchIcon, color: "text-[#9146ff]", ...siteConfig.socials.twitch },
@@ -27,14 +28,15 @@ export function Contact() {
             <a href={`mailto:${siteConfig.email}`} className="btn-primary">
               {t.contact.cta}
             </a>
-            {/* Shown as text too, so people without a mail client can copy it. */}
-            <span className="font-mono text-sm text-white/60 select-all break-all">{siteConfig.email}</span>
+            {/* Also as a copy button, for people whose mail link opens nothing. */}
+            <CopyButton value={siteConfig.email} />
+
           </div>
         </div>
 
         <ul className="self-end border-t border-stage-line lg:col-span-6">
           {platforms.map(({ name, Icon, color, url, handle }) => (
-            <li key={name} className="border-b border-stage-line">
+            <li key={name} className="scroll-reveal border-b border-stage-line">
               <a
                 href={url}
                 target="_blank"

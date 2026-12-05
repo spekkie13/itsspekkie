@@ -35,7 +35,7 @@ One maker, three crafts, equal weight (confirmed). The connective proof is that 
 
 - Next.js 14 App Router, Tailwind 3, TypeScript, deployed on Vercel. Most sections are client components because of the locale context.
 - Routes: `/`, `/about`, `/schedule`, `/events`, `/code`, `/music`, `/links`, plus `/api/signup` and `/api/twitch-status`.
-- Content is config-driven: socials, schedule, stats, projects, signups and the Spotify URL live in `lib/config.ts`; copy lives in `lib/translations.ts` (nl + en).
+- Content is config-driven: socials, stats, projects, signups and the Spotify URL live in `lib/config.ts`; the stream schedule comes from Twitch (re-read every 10 minutes, with `lib/config.ts` as the fallback); copy lives in `lib/translations.ts` (nl + en).
 - Business contact: contact.itsspekkie@gmail.com.
 - Open: Spotify URL not set yet (music page shows a coming-soon state); no portrait photo yet; stats are updated by hand.
 

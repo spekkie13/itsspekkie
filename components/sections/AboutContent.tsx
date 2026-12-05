@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { siteConfig } from "@/lib/config";
 import { useLocale } from "@/lib/locale-context";
+import { Timeline } from "@/components/sections/Timeline";
 
 const roles = ["stream", "code", "music"] as const;
 const roleHref = { stream: "/schedule", code: "/code", music: "/music" } as const;
@@ -28,7 +29,7 @@ export function AboutContent() {
 
         <div className="mt-8 grid grid-cols-1 sm:grid-cols-3 gap-2">
           {roles.map((role) => (
-            <div key={role} className="rounded-lg border border-white/[0.08] bg-white/[0.03] px-4 py-3">
+            <div key={role} className="spotlight rounded-lg border border-white/[0.08] bg-white/[0.03] px-4 py-3">
               <p className="text-xs text-white/40 mb-1">
                 {t.about.currentlyLabel} · {t.hero.roles[role]}
               </p>
@@ -39,7 +40,7 @@ export function AboutContent() {
 
         <div className="mt-16 space-y-14">
           {roles.map((role) => (
-            <section key={role} id={role} className="scroll-mt-24">
+            <section key={role} id={role} className="scroll-reveal scroll-mt-24">
               <h2 className="h-section mb-4">
                 {t.about.roles[role].title}
               </h2>
@@ -48,6 +49,8 @@ export function AboutContent() {
             </section>
           ))}
         </div>
+
+        <Timeline />
 
         <div className="mt-14 flex gap-3 flex-wrap">
           <a

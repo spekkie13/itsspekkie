@@ -3,6 +3,7 @@ import localFont from "next/font/local";
 import "./globals.css";
 import { Navbar } from "@/components/ui/Navbar";
 import { Footer } from "@/components/ui/Footer";
+import { Spotlight } from "@/components/ui/Spotlight";
 import { LocaleProvider } from "@/lib/locale-context";
 import { siteConfig } from "@/lib/config";
 
@@ -63,6 +64,7 @@ export default function RootLayout({
           <main>{children}</main>
           <Footer />
         </LocaleProvider>
+        <Spotlight />
       </body>
     </html>
   );

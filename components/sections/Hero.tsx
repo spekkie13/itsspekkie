@@ -5,7 +5,9 @@ import Link from "next/link";
 import { Fragment } from "react";
 import { siteConfig } from "@/lib/config";
 import { useLocale } from "@/lib/locale-context";
+import type { StreamSchedule } from "@/lib/schedule";
 import { TwitchPlayer } from "@/components/ui/TwitchPlayer";
+import { CountUp } from "@/components/ui/CountUp";
 
 const roles = [
   { role: "stream", href: "/schedule" },
@@ -13,13 +15,13 @@ const roles = [
   { role: "music", href: "/music" },
 ] as const;
 
-export function Hero() {
+export function Hero({ schedule }: { schedule: StreamSchedule }) {
   const { t } = useLocale();
-  const streamDays = siteConfig.schedule
+  const streamDays = schedule.week
     .map((s, i) => (s.time ? t.days[i] : null))
     .filter(Boolean)
     .join(" · ");
-  const streamTime = siteConfig.schedule.find((s) => s.time)?.time;
+  const streamTime = schedule.week.find((s) => s.time)?.time;
 
   const facts = [
     { value: siteConfig.stats.twitchFollowers, label: t.stats.twitch },
@@ -70,11 +72,12 @@ export function Hero() {
           </div>
         </div>
 
-        <div className="relative min-w-0 lg:col-span-6 lg:col-start-7 lg:row-start-1">
-          <TwitchPlayer />
+        {/* isolate: keeps the live halo behind the player inside this box's stacking. */}
+        <div className="relative isolate min-w-0 lg:col-span-6 lg:col-start-7 lg:row-start-1">
+          <TwitchPlayer upcoming={schedule.upcoming} />
         </div>
 
-        <div className="min-w-0 lg:col-span-6 lg:row-start-2">
+        <div className="reveal-late min-w-0 lg:col-span-6 lg:row-start-2">
           <dl className="grid grid-cols-3 gap-x-3 gap-y-5 sm:gap-x-8 border-t border-stage-line pt-6">
             <div className="col-span-3">
               <dt className="text-sm text-white/55">{t.hero.liveOn}</dt>
@@ -85,7 +88,7 @@ export function Hero() {
             {facts.map((f) => (
               <div key={f.label}>
                 <dt className="text-sm text-white/55">{f.label}</dt>
-                <dd className="mt-1 font-mono text-[15px] text-white tabular-nums">{f.value}</dd>
+                <dd className="mt-1 font-mono text-[15px] text-white tabular-nums"><CountUp value={f.value} /></dd>
               </div>
             ))}
           </dl>

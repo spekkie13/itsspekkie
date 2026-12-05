@@ -98,7 +98,7 @@ export function EventsContent() {
 
                 {!SIGNUP_OPEN ? (
                     // Nothing planned: say so, and point to where the next event gets announced.
-                    <div className="rounded-2xl border border-stage-line bg-stage-raised p-5 sm:p-8">
+                    <div className="spotlight rounded-2xl border border-stage-line bg-stage-raised p-5 sm:p-8">
                         <h2 className="font-display text-2xl font-medium text-white">{t.events.none.title}</h2>
                         <p className="mt-2 max-w-[60ch] leading-relaxed text-white/70">{t.events.none.body}</p>
                         <div className="mt-4 flex flex-wrap gap-x-6">

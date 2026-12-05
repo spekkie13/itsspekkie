@@ -21,7 +21,7 @@ export function MusicContent() {
 
         {spotify ? (
           <>
-            <section aria-labelledby="featured-track" className="mb-12 grid overflow-hidden rounded-2xl bg-[#24211c] text-white sm:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]">
+            <section aria-labelledby="featured-track" className="spotlight mb-12 grid overflow-hidden rounded-2xl bg-[#24211c] text-white sm:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]">
               <Image
                 src="/music/starlight.jpg"
                 alt=""
