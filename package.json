@@ -7,7 +7,7 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "test": "node --experimental-strip-types lib/signup.test.mjs && node --experimental-strip-types lib/schedule.test.mjs && node --experimental-strip-types lib/coc.test.mjs"
+    "test": "node --experimental-strip-types lib/signup.test.mjs && node --experimental-strip-types lib/schedule.test.mjs && node --experimental-strip-types lib/coc.test.mjs && node --experimental-strip-types lib/google-key.test.mjs"
   },
   "dependencies": {
     "clsx": "^2.1.1",
