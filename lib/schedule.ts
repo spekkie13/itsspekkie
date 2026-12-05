@@ -10,8 +10,12 @@ const UPCOMING_DAYS = 14;
 
 export type WeekSlot = { day: string; time: string | null };
 export type Stream = { start: string; end: string | null; title: string; category: string | null; canceled: boolean };
-// A YouTube upload planned in the uploads calendar (see lib/uploads.ts).
-export type Upload = { start: string; title: string };
+// A YouTube upload planned in the uploads calendar (see lib/uploads.ts and toUpload below). `title`
+// is empty when it isn't for visitors yet; `dayOnly` when it's planned for a day rather than a time.
+export type UploadKind = "video" | "short";
+export type Upload = { start: string; kind: UploadKind; title: string; dayOnly: boolean };
+// An upload in a week cell: its time, or null when it's planned for the day.
+export type UploadSlot = { kind: UploadKind; time: string | null };
 export type StreamSchedule = {
     week: WeekSlot[]; // Mon..Sun, the recurring stream time per day
     upcoming: Stream[]; // the next two weeks, by start time
@@ -19,10 +23,10 @@ export type StreamSchedule = {
     zone: string; // "CET" or "CEST" when the schedule was built
     calendarUrl: string | null; // Twitch's iCalendar feed; null when the schedule comes from the config
     uploads: Upload[]; // planned uploads in the next two weeks, by start time
-    uploadWeek: string[][]; // Mon..Sun, upload times in the seven days from today
+    uploadWeek: UploadSlot[][]; // Mon..Sun, the uploads in the seven days from today
 };
 
-const noUploads = () => ({ uploads: [] as Upload[], uploadWeek: DAYS.map(() => [] as string[]) });
+const noUploads = () => ({ uploads: [] as Upload[], uploadWeek: DAYS.map(() => [] as UploadSlot[]) });
 
 // The `data` of Twitch's GET /helix/schedule, the fields used here.
 export type TwitchSchedule = {
@@ -89,6 +93,28 @@ export function fromConfig(week: readonly WeekSlot[], now = new Date()): StreamS
     return { week: week.map(({ day, time }) => ({ day, time })), upcoming, vacation: null, zone: today.zone, calendarUrl: null, ...noUploads() };
 }
 
+// The uploads calendar is a working planner, with titles like "Upload long-form: <title>" and
+// "Post Short: <file name>", set at 00:00 when only the day is decided. Only what's meant for visitors
+// comes out: the prefix sets the kind and is dropped, a video keeps its title unless it's still TBD,
+// a Short only says it's a Short (its name is a file name), and 00:00 means the day without a time.
+// A title without either prefix counts as a video.
+const SHORT_PREFIX = /^\s*(?:post\s+)?short\s*:\s*/i;
+const VIDEO_PREFIX = /^\s*(?:upload\s+)?(?:long-?form|video)\s*:\s*/i;
+export function toUpload(summary: string, start: string): Upload {
+    const short = SHORT_PREFIX.test(summary);
+    const title = short ? "" : summary.replace(VIDEO_PREFIX, "").trim();
+    return {
+        start,
+        kind: short ? "short" : "video",
+        title: /\bTBD\b/i.test(title) ? "" : title,
+        dayOnly: amsterdam(new Date(start)).time === "00:00",
+    };
+}
+
+// An upload is over once it's out; one planned for a day, once that day is over.
+export const isUploadOver = (upload: Upload, now: Date) =>
+    upload.dayOnly ? amsterdam(new Date(upload.start)).date < amsterdam(now).date : new Date(upload.start) <= now;
+
 // Adds the planned uploads: the week shows the ones in the seven days from today (including any
 // earlier today), the list only those still to come in the next two weeks. Uploads carry on during
 // a stream break.
@@ -96,14 +122,14 @@ export function withUploads(schedule: StreamSchedule, uploads: readonly Upload[]
     const today = amsterdam(now);
     const horizon = now.getTime() + UPCOMING_DAYS * DAY_MS;
     const sorted = [...uploads].sort((a, b) => Date.parse(a.start) - Date.parse(b.start));
-    const uploadWeek: string[][] = DAYS.map(() => []);
+    const uploadWeek: UploadSlot[][] = DAYS.map(() => []);
     for (const upload of sorted) {
         const at = amsterdam(new Date(upload.start));
         const daysAhead = Math.round((Date.parse(at.date) - Date.parse(today.date)) / DAY_MS);
-        if (daysAhead >= 0 && daysAhead < 7) uploadWeek[at.weekday].push(at.time);
+        if (daysAhead >= 0 && daysAhead < 7) uploadWeek[at.weekday].push({ kind: upload.kind, time: upload.dayOnly ? null : at.time });
     }
-    const ahead = (u: Upload) => Date.parse(u.start) > now.getTime() && Date.parse(u.start) < horizon;
-    return { ...schedule, uploads: sorted.filter(ahead), uploadWeek };
+    const listed = (u: Upload) => !isUploadOver(u, now) && Date.parse(u.start) < horizon;
+    return { ...schedule, uploads: sorted.filter(listed), uploadWeek };
 }
 
 // The schedule as set on Twitch. The week shows recurring streams only; the upcoming list also has

@@ -115,7 +115,7 @@ export const translations = {
         body: "New community events and tournaments get announced on stream and in Discord first.",
       },
     },
-    kinds: { stream: "Stream", upload: "YouTube video" },
+    kinds: { stream: "Stream", video: "YouTube video", short: "YouTube Short", youtube: "YouTube" },
     copy: { copy: "Copy", copied: "Copied", announce: "Copied to clipboard" },
     emotes: { title: "Emotes" },
     clan: {
@@ -263,7 +263,7 @@ export const translations = {
         body: "Nieuwe community-events en toernooien worden eerst aangekondigd op stream en in Discord.",
       },
     },
-    kinds: { stream: "Stream", upload: "YouTube-video" },
+    kinds: { stream: "Stream", video: "YouTube-video", short: "YouTube Short", youtube: "YouTube" },
     copy: { copy: "Kopieer", copied: "Gekopieerd", announce: "Gekopieerd naar het klembord" },
     emotes: { title: "Emotes" },
     clan: {

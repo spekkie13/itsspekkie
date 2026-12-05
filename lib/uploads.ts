@@ -1,10 +1,12 @@
 import { google } from "googleapis";
-import type { Upload } from "@/lib/schedule";
+import { toUpload, type Upload } from "@/lib/schedule";
 
 const DAY_MS = 86_400_000;
 
 // Planned YouTube uploads, read from a Google Calendar: add an event (with a start time) for each
-// upload, repeating ones included, and it shows on the schedule. Uses the same service account as the
+// upload, repeating ones included, and it shows on the schedule. Titles starting "Upload long-form:"
+// or "Post Short:" set the kind, and an event at 00:00 shows as the day only; see toUpload for what
+// of the title visitors see. Uses the same service account as the
 // sign-up sheet; share the calendar with that account's email ("See all event details") and set
 // GOOGLE_UPLOADS_CALENDAR_ID to the calendar's ID (Calendar settings > Integrate calendar).
 // Returns [] when not set up or when Google can't be reached, so the schedule never breaks on it.
@@ -30,7 +32,7 @@ export async function getUploads(now = new Date()): Promise<Upload[]> {
         });
         return (data.items ?? [])
             .filter((event) => event.status !== "cancelled" && event.start?.dateTime)
-            .map((event) => ({ start: new Date(event.start!.dateTime!).toISOString(), title: event.summary ?? "" }));
+            .map((event) => toUpload(event.summary ?? "", new Date(event.start!.dateTime!).toISOString()));
     } catch {
         return [];
     }

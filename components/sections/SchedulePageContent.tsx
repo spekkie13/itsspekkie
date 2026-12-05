@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { siteConfig } from "@/lib/config";
 import { useLocale } from "@/lib/locale-context";
-import { amsterdam, formatDate, isOver, type Stream, type StreamSchedule, type Upload } from "@/lib/schedule";
+import { amsterdam, formatDate, isOver, isUploadOver, type Stream, type StreamSchedule, type Upload } from "@/lib/schedule";
 import type { Clan } from "@/lib/coc";
 import { useClientNow } from "@/lib/use-client-now";
 import { VacationNote } from "@/components/ui/VacationNote";
@@ -21,7 +21,7 @@ export function SchedulePageContent({ schedule, clan }: { schedule: StreamSchedu
   const today = now ? amsterdam(now) : null;
   // The page is rebuilt every few minutes; once hydrated, drop streams and uploads that are over since.
   const upcoming = now ? schedule.upcoming.filter((s) => !isOver(s, now)) : schedule.upcoming;
-  const uploads = now ? schedule.uploads.filter((u) => new Date(u.start) > now) : schedule.uploads;
+  const uploads = now ? schedule.uploads.filter((u) => !isUploadOver(u, now)) : schedule.uploads;
   // Streams and uploads in one list by date; the dots only appear once there's more than one kind.
   const mixed = uploads.length > 0;
   const entries: Entry[] = [
@@ -81,20 +81,21 @@ export function SchedulePageContent({ schedule, clan }: { schedule: StreamSchedu
           <p className="text-white/60">{t.schedulePage.noUpcoming}</p>
         ) : (
           <ul className="divide-y divide-stage-line border-y border-stage-line">
-            {entries.map((entry) => {
+            {entries.map((entry, index) => {
               const at = amsterdam(new Date(entry.start));
               const date = capitalize(formatDate(entry.start, locale, { weekday: "long", day: "numeric", month: "long" }));
               if (entry.kind === "upload") {
                 const { upload } = entry;
                 return (
-                  <li key={`upload-${upload.start}`} className="scroll-reveal py-4">
+                  // Several uploads can share a day and start, so the position keeps the key unique.
+                  <li key={`upload-${upload.start}-${index}`} className="scroll-reveal py-4">
                     <div className="flex flex-wrap items-baseline gap-x-5 gap-y-1">
                       <span className="font-semibold">{date}</span>
-                      <span className="font-mono tabular-nums text-white/70">{at.time}</span>
+                      {!upload.dayOnly && <span className="font-mono tabular-nums text-white/70">{at.time}</span>}
                     </div>
-                    <p className="mt-1 flex items-center gap-2 text-sm text-white/60">
-                      <KindDot kind="upload" pulse={at.date === today?.date} />
-                      {[t.kinds.upload, upload.title].filter(Boolean).join(" · ")}
+                    <p className="mt-1 flex items-start gap-2 text-sm text-white/60">
+                      <KindDot kind={upload.kind} pulse={at.date === today?.date} className="mt-[7px]" />
+                      {[t.kinds[upload.kind], upload.title].filter(Boolean).join(" · ")}
                     </p>
                   </li>
                 );
@@ -109,8 +110,8 @@ export function SchedulePageContent({ schedule, clan }: { schedule: StreamSchedu
                       <span className={`font-mono tabular-nums ${stream.canceled ? "" : "text-white/70"}`}>{at.time}</span>
                     </div>
                     {about && (
-                      <p className="mt-1 flex items-center gap-2 text-sm text-white/60">
-                        {mixed && <KindDot kind="stream" pulse={!stream.canceled && at.date === today?.date} />}
+                      <p className="mt-1 flex items-start gap-2 text-sm text-white/60">
+                        {mixed && <KindDot kind="stream" pulse={!stream.canceled && at.date === today?.date} className="mt-[7px]" />}
                         {about}
                       </p>
                     )}
