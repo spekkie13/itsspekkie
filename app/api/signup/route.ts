@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { google } from "googleapis";
 import { siteConfig } from "@/lib/config";
 import { validateSignup } from "@/lib/signup";
+import { googlePrivateKey } from "@/lib/google-key";
 
 const SCOPES = ["https://www.googleapis.com/auth/spreadsheets"];
 const RANGE = "Blad1!A:G";
@@ -10,7 +11,7 @@ async function getSheetClient() {
     const auth = new google.auth.GoogleAuth({
         credentials: {
             client_email: process.env.GOOGLE_SERVICE_ACCOUNT_EMAIL,
-            private_key: (process.env.GOOGLE_PRIVATE_KEY || "").replace(/\\n/g, "\n"),
+            private_key: googlePrivateKey(),
         },
         scopes: SCOPES,
     });
